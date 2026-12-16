@@ -891,6 +891,17 @@ p code, li code, td code {
   background: var(--surface-raised);
 }
 
+/* Full-row card (keeps the bordered grid free of empty cells) */
+.repo-card-wide {
+  grid-column: 1 / -1;
+}
+
+.repo-card-wide .repo-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  column-gap: 2.5rem;
+}
+
 .repo-top {
   display: flex;
   align-items: center;

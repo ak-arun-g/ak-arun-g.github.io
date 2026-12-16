@@ -19,6 +19,7 @@ body:
         - label: NGINX / OpenResty API Discovery (v1.0.0)
         - label: IBM App Connect Enterprise Telemetry (v1.0.0 — ACE v12/v13)
         - label: Apache Tomcat Drop-In Telemetry Filter (v4.0.0 — Tomcat 10.1+/11)
+        - label: eBPF Multi-Runtime Sensor (f5-ebpf-sensor — v0.1.0, Linux hosts & Kubernetes)
   - type: input
     id: org
     attributes:

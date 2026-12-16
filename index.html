@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>East-West API Telemetry — Architecture &amp; Product Documentation</title>
-  <meta name="description" content="Architecture, release notes, and technical specifications for the East-West Out-of-Band API Telemetry suite across IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE, Apache Tomcat, and the Hardened F5 logshipper agent (F5 API Discovery Agent).">
+  <meta name="description" content="Architecture, release notes, and technical specifications for the East-West Out-of-Band API Telemetry suite across IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE, Apache Tomcat, a multi-runtime eBPF sensor for Linux and Kubernetes, and the Hardened F5 logshipper agent (F5 API Discovery Agent).">
   <meta name="theme-color" content="#1e1e1e">
   <link rel="canonical" href="https://ak-arun-g.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="East-West API Telemetry — Architecture &amp; Product Documentation">
-  <meta property="og:description" content="Out-of-band API telemetry producers for IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE and Apache Tomcat, plus the Hardened F5 logshipper agent.">
+  <meta property="og:description" content="Out-of-band API telemetry producers for IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE and Apache Tomcat, a multi-runtime eBPF sensor, plus the Hardened F5 logshipper agent.">
   <meta property="og:url" content="https://ak-arun-g.github.io/">
   <meta name="twitter:card" content="summary">
   <script>(function(){var t=null;try{t=localStorage.getItem('ew-color-mode')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -60,7 +60,8 @@
         <p class="hero-lead">
           Non-blocking HTTP/API telemetry producers across five enterprise runtimes —
           <strong>IBM DataPower</strong>, <strong>Apache HTTPD</strong>, <strong>NGINX / OpenResty</strong>,
-          <strong>IBM App Connect Enterprise</strong>, and <strong>Apache Tomcat</strong> — paired with a
+          <strong>IBM App Connect Enterprise</strong>, and <strong>Apache Tomcat</strong> — plus an
+          <strong>eBPF multi-runtime sensor</strong> for Linux hosts and Kubernetes, paired with a
           <strong>Hardened F5 logshipper agent (F5 API Discovery Agent)</strong> delivering 13-field API records over
           HTTPS/mTLS to <strong>F5 Distributed Cloud Customer Edge (CE)</strong>.
         </p>
@@ -71,24 +72,26 @@
           <a class="btn btn-secondary" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">Request Code / Package Access</a>
         </div>
           </div>
-        <div class="hero-visual" role="img" aria-label="Pipeline: five runtime connectors send telemetry to the Hardened F5 logshipper agent, which forwards over mTLS to F5 Distributed Cloud Customer Edge">
+        <div class="hero-visual" role="img" aria-label="Pipeline: five runtime connectors and the eBPF sensor send telemetry to the Hardened F5 logshipper agent, which forwards over mTLS to F5 Distributed Cloud Customer Edge">
           <svg viewBox="0 0 470 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <defs>
               <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--signal)"/></marker>
             </defs>
             <g class="v-nodes">
               <rect x="4" y="8" width="136" height="38" rx="4"/><text x="16" y="31">IBM DataPower</text>
-              <rect x="4" y="68" width="136" height="38" rx="4"/><text x="16" y="91">Apache HTTPD</text>
-              <rect x="4" y="128" width="136" height="38" rx="4"/><text x="16" y="151">NGINX / OpenResty</text>
-              <rect x="4" y="188" width="136" height="38" rx="4"/><text x="16" y="211">IBM ACE</text>
-              <rect x="4" y="248" width="136" height="38" rx="4"/><text x="16" y="271">Apache Tomcat</text>
+              <rect x="4" y="58" width="136" height="38" rx="4"/><text x="16" y="81">Apache HTTPD</text>
+              <rect x="4" y="108" width="136" height="38" rx="4"/><text x="16" y="131">NGINX / OpenResty</text>
+              <rect x="4" y="158" width="136" height="38" rx="4"/><text x="16" y="181">IBM ACE</text>
+              <rect x="4" y="208" width="136" height="38" rx="4"/><text x="16" y="231">Apache Tomcat</text>
+              <rect x="4" y="258" width="136" height="38" rx="4"/><text x="16" y="281">eBPF host sensor</text>
             </g>
             <g class="v-flow">
               <path d="M140 27 C175 27 175 147 208 147"/>
-              <path d="M140 87 C175 87 175 147 208 147"/>
-              <path d="M140 147 L208 147"/>
-              <path d="M140 207 C175 207 175 147 208 147"/>
-              <path d="M140 267 C175 267 175 147 208 147"/>
+              <path d="M140 77 C175 77 175 147 208 147"/>
+              <path d="M140 127 C175 127 175 147 208 147"/>
+              <path d="M140 177 C175 177 175 147 208 147"/>
+              <path d="M140 227 C175 227 175 147 208 147"/>
+              <path d="M140 277 C175 277 175 147 208 147"/>
             </g>
             <g class="v-hub">
               <rect x="210" y="102" width="112" height="90" rx="5"/>
@@ -103,7 +106,7 @@
               <text x="421" y="143" text-anchor="middle" class="v-strong">F5 XC</text>
               <text x="421" y="161" text-anchor="middle">Customer Edge</text>
             </g>
-            <text x="4" y="315" class="v-dim">Out-of-band · zero request-path I/O</text>
+            <text x="4" y="320" class="v-dim">Out-of-band · zero request-path I/O</text>
           </svg>
         </div>
         </div>
@@ -115,7 +118,7 @@
           </div>
           <div class="spec-item">
             <span class="spec-key">Product Suite</span>
-            <span class="spec-val">5 runtime connectors + 1 shipper RPM</span>
+            <span class="spec-val">5 runtime connectors + eBPF sensor + shipper RPM</span>
           </div>
           <div class="spec-item">
             <span class="spec-key">Wire Format</span>
@@ -137,7 +140,7 @@
           <li class="step-card">
             <span class="step-num">01</span>
             <h3>Capture</h3>
-            <p>A runtime connector copies the HTTP transaction in memory. Request threads never perform disk, NFS, or socket I/O.</p>
+            <p>A runtime connector, or the eBPF host sensor, copies the HTTP transaction in memory. Request threads never perform disk, NFS, or socket I/O.</p>
           </li>
           <li class="step-card">
             <span class="step-num">02</span>
@@ -158,7 +161,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-label">01 / Architecture &amp; Data Path</span>
-          <h2>5 Runtime Connectors → F5 API Discovery Agent → F5 XC CE</h2>
+          <h2>Runtime Connectors &amp; eBPF Sensor → F5 API Discovery Agent → F5 XC CE</h2>
           <p>
             Select any runtime producer or the shipper hub below (or use arrow keys) to trace its capture hook,
             backpressure boundary, deployment layout, and module release notes.
@@ -176,10 +179,10 @@
           </div>
 
           <div id="arch-diagram" class="arch-diagram" data-focused="false" role="tablist" aria-label="Architecture components">
-            <!-- Stage 1: 5 Runtime Producers -->
+            <!-- Stage 1: Runtime Producers -->
             <div class="arch-stage">
               <span class="stage-badge">Stage 1 · Runtime Plane</span>
-              <h3>5 Telemetry Producers</h3>
+              <h3>6 Telemetry Producers</h3>
               <p class="stage-sub">In-memory capture; background or fire-and-forget handoff</p>
 
               <div class="producer-list">
@@ -221,6 +224,14 @@
                     <span class="node-meta">Drop-in Jakarta SCI JAR · 5 Sink Modes</span>
                   </span>
                   <span class="node-pill">v4.0.0</span>
+                </button>
+
+                <button class="arch-node-btn" type="button" role="tab" aria-selected="false" data-node-id="ebpf">
+                  <span class="node-main">
+                    <span class="node-title">eBPF Host Sensor (Linux / K8s)</span>
+                    <span class="node-meta">Syscalls + TLS uprobes + Java agent · No app change</span>
+                  </span>
+                  <span class="node-pill">v0.1.0</span>
                 </button>
               </div>
             </div>
@@ -340,7 +351,7 @@
           <span class="section-label">02 / Product Modules</span>
           <h2>Module Index &amp; Release Tracking</h2>
           <p>
-            Six modular components sharing the 13-field JSON-lines telemetry contract. Source repositories are
+            Seven modular components sharing the 13-field JSON-lines telemetry contract. Source repositories are
             private and provisioned per customer or evaluation engagement; release notes and architecture specs are tracked publicly below.
           </p>
         </div>
@@ -477,6 +488,29 @@
               <a class="commit-link" href="https://github.com/ak-arun-g/east-west-apachetomcat-public" target="_blank" rel="noopener noreferrer" title="Requires collaborator access">Private Repo ↗</a>
             </div>
           </article>
+
+          <!-- 7. eBPF multi-runtime sensor -->
+          <article class="repo-card repo-card-wide">
+            <div class="repo-top">
+              <span class="role-tag">Host Sensor · v0.1.0</span>
+              <span>eBPF · Java Agent · RPM &amp; Helm</span>
+            </div>
+            <h3>eBPF Multi-Runtime Sensor (<code>f5-ebpf-sensor</code>)</h3>
+            <span class="repo-slug">Module: east-west-ebpf-multiagent</span>
+            <p class="repo-summary">
+              One sensor per Linux host or Kubernetes node that records HTTP/1.x and HTTP/2 API traffic (TLS plaintext and bodies, inbound and outbound) for runtimes without a native connector. No application change, configuration change or restart.
+            </p>
+            <ul class="repo-highlights">
+              <li><span>TLS plaintext from OpenSSL/BoringSSL, IBM GSKit, Oracle NZ and Go <code>crypto/tls</code>; plain HTTP from socket syscalls</span></li>
+              <li><span>Java agent attached at runtime to HotSpot and IBM J9 / OpenJ9 JVMs (JSSE, IBMJSSE2); qualified on 12 JDKs and IBM ACE 11</span></li>
+              <li><span>Coexists with native connectors: their processes are skipped, and same-host exchanges are recorded once</span></li>
+              <li><span>479/479 end-to-end checks; 24/24 records identical to <code>mod_f5_telemetry</code>; 9/9 Kubernetes checks</span></li>
+            </ul>
+            <div class="repo-footer">
+              <a href="releases.html#ebpf">Release Notes (v0.1.0) →</a>
+              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-ebpf-multiagent" target="_blank" rel="noopener noreferrer" title="Requires collaborator access">Private Repo ↗</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -537,6 +571,13 @@
                 <td data-label="Request-Thread Decoupling">Bounded lock-free enqueue + background sink writers</td>
                 <td data-label="Export Modes"><code>file</code>, <code>nfs</code>, <code>http(s)</code>, <code>both</code>, <code>https-fallback</code></td>
               </tr>
+              <tr>
+                <td data-label="Runtime"><strong>eBPF Host Sensor</strong><br><code>Linux 5.8+ (BTF) / Kubernetes</code></td>
+                <td data-label="Latest Release"><a href="releases.html#ebpf"><code>v0.1.0</code></a></td>
+                <td data-label="Integration Mechanism">eBPF syscall tracepoints + TLS uprobes; Java agent attached at runtime</td>
+                <td data-label="Request-Thread Decoupling">Kernel copy into a bounded ring buffer; parsing and export in a separate daemon</td>
+                <td data-label="Export Modes"><code>file</code>, <code>nfs</code>, <code>direct</code></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -549,7 +590,7 @@
         <div class="section-header">
           <span class="section-label">04 / Wire Contract &amp; Operational Safety</span>
           <h2>Safety Invariants &amp; 13-Field CE Record Schema</h2>
-          <p>Shared guarantees across all five runtime producers and the JSON-lines record ingested by the Hardened F5 logshipper agent.</p>
+          <p>Shared guarantees across all runtime producers, including the eBPF host sensor, and the JSON-lines record ingested by the Hardened F5 logshipper agent.</p>
         </div>
 
         <div class="contract-layout">
@@ -568,7 +609,7 @@
             </li>
             <li>
               <strong>Source-side credential redaction</strong>
-              <span><code>Authorization</code>, <code>Proxy-Authorization</code>, <code>Cookie</code>, and <code>Set-Cookie</code> headers are masked before telemetry leaves the runtime process.</span>
+              <span><code>Authorization</code>, <code>Proxy-Authorization</code>, <code>Cookie</code>, and <code>Set-Cookie</code> headers are masked at the source (in the runtime process, or in the host sensor) before telemetry is exported.</span>
             </li>
           </ul>
 
@@ -651,7 +692,11 @@
             </details>
             <details>
               <summary>Are credentials included in telemetry?</summary>
-              <p><code>Authorization</code>, <code>Proxy-Authorization</code>, <code>Cookie</code>, and <code>Set-Cookie</code> headers are masked before telemetry leaves the runtime process.</p>
+              <p><code>Authorization</code>, <code>Proxy-Authorization</code>, <code>Cookie</code>, and <code>Set-Cookie</code> headers are masked at the source (in the runtime process, or in the host sensor) before telemetry is exported.</p>
+            </details>
+            <details>
+              <summary>When should I use the eBPF sensor instead of a runtime connector?</summary>
+              <p>Use the native connector where one exists and can be deployed. Use the eBPF sensor for runtimes without one (Go, Node.js, Python, NGINX open source, Tomcat 9 and older, other JVM servers, IBM ACE 11), for Kubernetes clusters (one DaemonSet covers every pod), or when applications cannot be changed or restarted. Both can run on the same host without double records. The sensor is a privileged host agent: where policy does not allow local agents, use the native connectors.</p>
             </details>
             <details>
               <summary>Which operating systems does the shipper agent support?</summary>
@@ -684,6 +729,7 @@
         <a href="releases.html#openresty">OpenResty</a>
         <a href="releases.html#ibmace">IBM ACE</a>
         <a href="releases.html#tomcat">Tomcat</a>
+        <a href="releases.html#ebpf">eBPF Sensor</a>
       </div>
     </div>
   </footer>

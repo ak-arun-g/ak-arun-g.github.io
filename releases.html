@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Release Notes — East-West API Telemetry</title>
-  <meta name="description" content="Per-module release notes, version history, supported platforms, and artifact specifications for the East-West Out-of-Band API Telemetry suite.">
+  <meta name="description" content="Per-module release notes, version history, supported platforms, and artifact specifications for the East-West Out-of-Band API Telemetry suite, including the eBPF multi-runtime sensor.">
   <meta name="theme-color" content="#1e1e1e">
   <link rel="canonical" href="https://ak-arun-g.github.io/releases.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -53,16 +53,16 @@
     <section class="hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Release Notes</span></nav>
-        <div class="hero-meta">Release History &amp; Compatibility · Semantic Versioning · 6 Product Modules</div>
+        <div class="hero-meta">Release History &amp; Compatibility · Semantic Versioning · 7 Product Modules</div>
         <h1>Module Release Notes</h1>
         <p class="hero-lead">
           Version history, deliverable artifacts, platform matrices, and operational boundaries for the
-          <strong>Hardened F5 logshipper agent (F5 API Discovery Agent)</strong> and all five runtime telemetry producers.
+          <strong>Hardened F5 logshipper agent (F5 API Discovery Agent)</strong>, the five runtime telemetry producers, and the <strong>eBPF multi-runtime sensor</strong>.
         </p>
 
         <div class="stat-grid" aria-label="Release overview">
-          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Product modules</span></div>
-          <div class="stat"><span class="stat-num">5</span><span class="stat-label">Runtime producers</span></div>
+          <div class="stat"><span class="stat-num">7</span><span class="stat-label">Product modules</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Runtime producers (incl. eBPF)</span></div>
           <div class="stat"><span class="stat-num">1</span><span class="stat-label">Shipper agent (RPM)</span></div>
           <div class="stat"><span class="stat-num">0</span><span class="stat-label">Request-path blocking I/O</span></div>
         </div>
@@ -114,6 +114,12 @@
                 <td data-label="Deliverable Artifact"><code>telemetry-filter.jar</code> (+ optional <code>telemetry-agent.jar</code>)</td>
                 <td data-label="Supported Runtime / OS">Apache Tomcat 10.1+ &amp; 11.0 (Jakarta Servlet 6, JDK 17 &amp; 21)</td>
               </tr>
+              <tr>
+                <td data-label="Module"><a href="#ebpf"><strong>eBPF Multi-Runtime Sensor (<code>f5-ebpf-sensor</code>)</strong></a></td>
+                <td data-label="Current Version"><code>v0.1.0</code></td>
+                <td data-label="Deliverable Artifact">RPM (<code>x86_64</code>, <code>aarch64</code>), container image + Helm chart</td>
+                <td data-label="Supported Runtime / OS">Linux 5.8+ with BTF (RHEL/Rocky/Alma 8.6+ &amp; 9, Ubuntu, Debian, SLES, AL2023); Kubernetes (EKS, AKS, GKE, OpenShift 4)</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -135,6 +141,7 @@
               <li><a href="#openresty"><span>NGINX / OpenResty</span><span class="jump-ver">v1.0.0</span></a></li>
               <li><a href="#ibmace"><span>IBM ACE</span><span class="jump-ver">v1.0.0</span></a></li>
               <li><a href="#tomcat"><span>Apache Tomcat</span><span class="jump-ver">v4.0.0</span></a></li>
+              <li><a href="#ebpf"><span>eBPF Sensor</span><span class="jump-ver">v0.1.0</span></a></li>
               <li><a href="#access"><span>Get access</span></a></li>
             </ul>
           </div>
@@ -374,6 +381,44 @@
           </div>
         </article>
 
+        <!-- 7. eBPF multi-runtime sensor -->
+        <article id="ebpf" class="release-module">
+          <div class="release-module-head">
+            <h2>eBPF Multi-Runtime Sensor (<code>f5-ebpf-sensor</code>)<a class="anchor" href="#ebpf" aria-label="Link to this module">#</a></h2>
+            <span class="release-module-meta">Module: east-west-ebpf-multiagent · Role: Host-Level Runtime Producer</span>
+          </div>
+
+          <div class="version-block">
+            <div class="version-header">
+              <div class="version-tag-group">
+                <span class="version-tag">v0.1.0</span>
+                <span class="status-badge">Initial Release</span><span class="version-date">Latest Release</span>
+              </div>
+              <span class="version-artifact">Artifact: f5-ebpf-sensor-0.1.0-1.el9.&lt;arch&gt;.rpm + container image + Helm chart</span>
+            </div>
+            <div class="release-cols">
+              <div>
+                <h3 class="release-subhead">Highlights &amp; Changes</h3>
+                <ul class="release-list">
+                  <li><span>One sensor per Linux host, or one DaemonSet pod per Kubernetes node, reconstructing HTTP/1.x and HTTP/2 (HPACK) exchanges, inbound and outbound, into the 13-field CE record using the same rules as <code>mod_f5_telemetry</code>.</span></li>
+                  <li><span>TLS plaintext through uprobes on OpenSSL / BoringSSL (shared, static, and <code>libnode.so</code>), IBM GSKit, Oracle NZ and Go <code>crypto/tls</code>; plain HTTP through socket syscalls.</span></li>
+                  <li><span>Java agent loaded into running JVMs with each VM's own attach protocol: HotSpot (JSSE) and IBM J9 / OpenJ9 (IBM Java 8 with IBMJSSE2, IBM Semeru). OpenJ9 JVMs are never signalled, and no JVM is restarted.</span></li>
+                  <li><span>Coexistence: processes running a native connector are skipped automatically, and same-host client/server exchanges are recorded once.</span></li>
+                  <li><span><code>file</code>, <code>nfs</code> and <code>direct</code> exporters compatible with the Hardened F5 logshipper agent; Prometheus metrics with a counter for every drop reason; <code>discover</code> dry run.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="release-subhead">Compatibility &amp; Scope</h3>
+                <ul class="release-list">
+                  <li><span><strong>Platform:</strong> Linux 5.8+ with BTF on <code>x86_64</code> and <code>aarch64</code>. RPM with a hardened <code>systemd</code> unit (fixed capability set, CPU and memory limits); Helm chart with an optional Fluent Bit sidecar and an OpenShift SCC.</span></li>
+                  <li><span><strong>Verified:</strong> 479/479 end-to-end checks across 13 servers and outbound clients; 24/24 records identical to <code>mod_f5_telemetry</code>; Java agent on 12/12 JDKs (HotSpot 8–25, IBM Java 8 SR6 &amp; SR8, IBM Semeru 8–21); runtime attach to IBM ACE <code>11.0.0.12</code>; 9/9 Kubernetes checks.</span></li>
+                  <li><span><strong>Boundaries:</strong> A privileged host agent (use the native connectors where local agents are not permitted). Windows hosts, appliances such as DataPower, HTTP/3 (QUIC), and TLS stacks without a C library (rustls, BouncyCastle) are out of scope.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <aside id="access" class="access-cta">
           <div>
             <h2>Need a package or repository?</h2>
@@ -401,6 +446,7 @@
         <a href="#openresty">OpenResty</a>
         <a href="#ibmace">IBM ACE</a>
         <a href="#tomcat">Tomcat</a>
+        <a href="#ebpf">eBPF Sensor</a>
       </div>
     </div>
   </footer>

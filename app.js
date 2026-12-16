@@ -2,10 +2,10 @@
 (() => {
   const NODES = {
     overview: {
-      eyebrow: 'End-to-End Data Path · 6 Proprietary Modules',
+      eyebrow: 'End-to-End Data Path · 7 Proprietary Modules',
       title: 'Out-of-Band API Discovery Pipeline',
-      desc: 'Five runtime connectors capture HTTP/API transactions off the critical request path, emit 13-field JSON-lines records with redacted credentials, and hand off I/O to background threads or fire-and-forget channels. The Hardened F5 logshipper agent (F5 API Discovery Agent) tails local or shared NFS segments (or receives async HTTP batches) and forwards records over mutual TLS to F5 Distributed Cloud Customer Edge (CE).',
-      mechanism: 'In-process runtime hooks (GatewayScript, C filters, Java subflows, Jakarta SCI)',
+      desc: 'Five runtime connectors and a host-level eBPF sensor capture HTTP/API transactions off the critical request path, emit 13-field JSON-lines records with redacted credentials, and hand off I/O to background threads or fire-and-forget channels. The Hardened F5 logshipper agent (F5 API Discovery Agent) tails local or shared NFS segments (or receives async HTTP batches) and forwards records over mutual TLS to F5 Distributed Cloud Customer Edge (CE).',
+      mechanism: 'In-process runtime hooks (GatewayScript, C filters, Java subflows, Jakarta SCI) or host-level eBPF probes',
       isolation: 'Zero request-thread blocking I/O; bounded queues drop telemetry before impacting clients',
       transport: 'Local JSONL / Atomic NFS *.seg.json / Async HTTP -> HTTPS mTLS -> F5 XC CE',
       releaseUrl: 'releases.html',
@@ -19,7 +19,8 @@ sudo dnf install -y ./f5-api-discovery-agent-1.1.0-1.0.el9.x86_64.rpm
 sudo systemctl enable --now f5-api-discovery-agent
 
 # 2. Configure mTLS certificates & CE token in /etc/f5-api-discovery-agent/agent.env
-# 3. Enable your runtime connector (DataPower, HTTPD, OpenResty, IBM ACE, or Tomcat)`
+# 3. Enable your runtime connector (DataPower, HTTPD, OpenResty, IBM ACE, or Tomcat)
+#    or the eBPF sensor for runtimes without one (Linux hosts & Kubernetes)`
     },
     datapower: {
       eyebrow: 'Stage 1 Producer · IBM DataPower Gateway · Latest: v1.1.0',
@@ -124,6 +125,28 @@ sudo install -D -m 0644 telemetry.properties /etc/telemetry/telemetry.properties
 echo 'JAVA_OPTS="$JAVA_OPTS -Dtelemetry.config=/etc/telemetry/telemetry.properties"' \\
   >> "$CATALINA_BASE/bin/setenv.sh"
 sudo systemctl restart tomcat`
+    },
+    ebpf: {
+      eyebrow: 'Stage 1 Producer · Linux Hosts & Kubernetes · Latest: v0.1.0',
+      title: 'eBPF Multi-Runtime Sensor (f5-ebpf-sensor)',
+      desc: 'One sensor per Linux host, or one DaemonSet pod per Kubernetes node, that records HTTP/1.x and HTTP/2 exchanges (TLS plaintext and bodies, inbound and outbound) from web servers, Go, Node.js, Python and JVMs (HotSpot, IBM J9 / OpenJ9) without changing, reconfiguring or restarting the applications. It covers runtimes with no native connector and automatically skips processes that already run one.',
+      mechanism: 'eBPF socket tracepoints + TLS uprobes (OpenSSL/BoringSSL, IBM GSKit, Oracle NZ, Go) + Java agent attached at runtime (JSSE, IBMJSSE2)',
+      isolation: 'Probes copy into a bounded 16 MiB ring buffer; a full buffer drops counted telemetry, never traffic. Observed applications are never restarted',
+      transport: 'file (telemetry.log) / nfs (*.seg.json) / direct (HTTPS mTLS batches) -> Agent -> CE',
+      releaseUrl: 'releases.html#ebpf',
+      releaseLabel: 'eBPF Sensor v0.1.0 Release Notes',
+      repoUrl: 'https://github.com/ak-arun-g/east-west-ebpf-multiagent',
+      repoLabel: 'Authorized Repo ↗',
+      lanes: ['file', 'async'],
+      codeTitle: 'Linux host (RPM) and Kubernetes (Helm) deployment',
+      code: `# Linux host: RPM + hardened systemd unit (x86_64 & aarch64)
+sudo dnf install -y ./f5-ebpf-sensor-0.1.0-1.el9.x86_64.rpm
+sudo f5-ebpf-sensor discover     # dry run: processes, TLS libraries, JVMs
+sudo systemctl enable --now f5-ebpf-sensor
+
+# Kubernetes: one DaemonSet pod per node
+helm install f5-ebpf-sensor deploy/helm/f5-ebpf-sensor -n f5-telemetry \\
+  --set shipper.ceHost=<CE_HOST> --set shipper.existingSecret=ce-shipper`
     },
     agent: {
       eyebrow: 'Stage 2 Shipper Hub · Latest: v1.1.0-1.0',

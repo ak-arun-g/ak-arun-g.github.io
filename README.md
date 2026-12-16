@@ -16,7 +16,8 @@ Public architecture documentation, technical reference, and per-module release n
 | [NGINX / OpenResty API Discovery](https://ak-arun-g.github.io/releases.html#openresty) | `v1.0.0` | OpenResty 1.25.3.2 & 1.21.4.3 LTS (`ngx_http_api_discovery_module`) |
 | [IBM App Connect Enterprise Telemetry](https://ak-arun-g.github.io/releases.html#ibmace) | `v1.0.0` | IBM ACE v12 & v13 (`CallerCapture` & `BackendCapture` subflows) |
 | [Apache Tomcat Drop-In Telemetry Filter](https://ak-arun-g.github.io/releases.html#tomcat) | `v4.0.0` | Apache Tomcat 10.1+ & 11.0 (Jakarta Servlet 6, JDK 17 & 21) |
+| [eBPF Multi-Runtime Sensor (`f5-ebpf-sensor`)](https://ak-arun-g.github.io/releases.html#ebpf) | `v0.1.0` | Linux 5.8+ with BTF (`x86_64` & `aarch64`) and Kubernetes (Helm DaemonSet) |
 
 ## Notice
 
-Proprietary software — all rights reserved. Source code repositories and binary packages are restricted to authorized customers and evaluation partners. Independent engineering product; not affiliated with or endorsed by F5, Inc., IBM, the Apache Software Foundation, OpenResty, or Fluent Bit.
+Proprietary software — all rights reserved. Source code repositories and binary packages are restricted to authorized customers and evaluation partners. Independent engineering product; not affiliated with or endorsed by F5, Inc., IBM, Oracle, the Apache Software Foundation, OpenResty, or Fluent Bit.
