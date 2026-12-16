@@ -53,8 +53,10 @@
     <!-- Technical Masthead -->
     <section class="hero">
       <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
         <div class="hero-meta">Product Documentation &amp; Architecture · Proprietary (Invite-Only Repositories) · F5 Distributed Cloud CE</div>
-        <h1>East-West API Discovery &amp; Telemetry</h1>
+        <h1>East-West API <span class="h1-soft">Discovery &amp; Telemetry</span></h1>
         <p class="hero-lead">
           Non-blocking HTTP/API telemetry producers across five enterprise runtimes —
           <strong>IBM DataPower</strong>, <strong>Apache HTTPD</strong>, <strong>NGINX / OpenResty</strong>,
@@ -67,6 +69,43 @@
           <a class="btn btn-primary" href="#architecture">Inspect Architecture Flow</a>
           <a class="btn btn-secondary" href="releases.html">View Release Notes</a>
           <a class="btn btn-secondary" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">Request Code / Package Access</a>
+        </div>
+          </div>
+        <div class="hero-visual" role="img" aria-label="Pipeline: five runtime connectors send telemetry to the Hardened F5 logshipper agent, which forwards over mTLS to F5 Distributed Cloud Customer Edge">
+          <svg viewBox="0 0 470 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--signal)"/></marker>
+            </defs>
+            <g class="v-nodes">
+              <rect x="4" y="8" width="136" height="38" rx="4"/><text x="16" y="31">IBM DataPower</text>
+              <rect x="4" y="68" width="136" height="38" rx="4"/><text x="16" y="91">Apache HTTPD</text>
+              <rect x="4" y="128" width="136" height="38" rx="4"/><text x="16" y="151">NGINX / OpenResty</text>
+              <rect x="4" y="188" width="136" height="38" rx="4"/><text x="16" y="211">IBM ACE</text>
+              <rect x="4" y="248" width="136" height="38" rx="4"/><text x="16" y="271">Apache Tomcat</text>
+            </g>
+            <g class="v-flow">
+              <path d="M140 27 C175 27 175 147 208 147"/>
+              <path d="M140 87 C175 87 175 147 208 147"/>
+              <path d="M140 147 L208 147"/>
+              <path d="M140 207 C175 207 175 147 208 147"/>
+              <path d="M140 267 C175 267 175 147 208 147"/>
+            </g>
+            <g class="v-hub">
+              <rect x="210" y="102" width="112" height="90" rx="5"/>
+              <text x="266" y="136" text-anchor="middle" class="v-strong">F5 logshipper</text>
+              <text x="266" y="154" text-anchor="middle">agent (RPM)</text>
+              <text x="266" y="174" text-anchor="middle" class="v-dim">systemd · hardened</text>
+            </g>
+            <path class="v-flow-out" d="M322 147 L372 147" marker-end="url(#ah)"/>
+            <text x="347" y="136" text-anchor="middle" class="v-accent">mTLS</text>
+            <g class="v-ce">
+              <rect x="376" y="112" width="90" height="70" rx="5"/>
+              <text x="421" y="143" text-anchor="middle" class="v-strong">F5 XC</text>
+              <text x="421" y="161" text-anchor="middle">Customer Edge</text>
+            </g>
+            <text x="4" y="315" class="v-dim">Out-of-band · zero request-path I/O</text>
+          </svg>
+        </div>
         </div>
 
         <div class="spec-bar" aria-label="Technical specifications">
