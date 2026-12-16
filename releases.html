@@ -13,7 +13,7 @@
   <meta property="og:description" content="Per-module release notes, version history, supported platforms, and artifact specifications for the East-West Out-of-Band API Telemetry suite.">
   <meta property="og:url" content="https://ak-arun-g.github.io/releases.html">
   <meta name="twitter:card" content="summary">
-  <script>try{var t=localStorage.getItem('ew-color-mode');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem('ew-color-mode')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -79,40 +79,40 @@
             </thead>
             <tbody>
               <tr>
-                <td><a href="#agent"><strong>Hardened F5 logshipper agent</strong></a></td>
-                <td><code>v1.1.0-1.0</code></td>
-                <td>Offline RPM (<code>x86_64</code>, <code>aarch64</code>)</td>
-                <td>Rocky/Alma 8 &amp; 9, CentOS Stream 9, AL2, AL2023</td>
+                <td data-label="Module"><a href="#agent"><strong>Hardened F5 logshipper agent</strong></a></td>
+                <td data-label="Current Version"><code>v1.1.0-1.0</code></td>
+                <td data-label="Deliverable Artifact">Offline RPM (<code>x86_64</code>, <code>aarch64</code>)</td>
+                <td data-label="Supported Runtime / OS">Rocky/Alma 8 &amp; 9, CentOS Stream 9, AL2, AL2023</td>
               </tr>
               <tr>
-                <td><a href="#datapower"><strong>IBM DataPower API Telemetry</strong></a></td>
-                <td><code>v1.1.0</code></td>
-                <td>GatewayScript bundle + DP config objects</td>
-                <td>IBM DataPower 10.6.0.6 (10.5 LTS &amp; 10.6 CD; MPGW &amp; WSP)</td>
+                <td data-label="Module"><a href="#datapower"><strong>IBM DataPower API Telemetry</strong></a></td>
+                <td data-label="Current Version"><code>v1.1.0</code></td>
+                <td data-label="Deliverable Artifact">GatewayScript bundle + DP config objects</td>
+                <td data-label="Supported Runtime / OS">IBM DataPower 10.6.0.6 (10.5 LTS &amp; 10.6 CD; MPGW &amp; WSP)</td>
               </tr>
               <tr>
-                <td><a href="#httpd"><strong>Apache HTTPD (<code>mod_f5_telemetry</code>)</strong></a></td>
-                <td><code>v1.0.0</code></td>
-                <td><code>mod_f5_telemetry.so</code> + EL9 RPM</td>
-                <td>Apache HTTPD 2.4 (<code>mpm_event</code>, <code>mpm_worker</code>)</td>
+                <td data-label="Module"><a href="#httpd"><strong>Apache HTTPD (<code>mod_f5_telemetry</code>)</strong></a></td>
+                <td data-label="Current Version"><code>v1.0.0</code></td>
+                <td data-label="Deliverable Artifact"><code>mod_f5_telemetry.so</code> + EL9 RPM</td>
+                <td data-label="Supported Runtime / OS">Apache HTTPD 2.4 (<code>mpm_event</code>, <code>mpm_worker</code>)</td>
               </tr>
               <tr>
-                <td><a href="#openresty"><strong>NGINX / OpenResty API Discovery</strong></a></td>
-                <td><code>v1.0.0</code></td>
-                <td><code>ngx_http_api_discovery_module.so</code></td>
-                <td>OpenResty 1.25.3.2 &amp; 1.21.4.3 LTS (<code>x86_64</code>, <code>arm64</code>)</td>
+                <td data-label="Module"><a href="#openresty"><strong>NGINX / OpenResty API Discovery</strong></a></td>
+                <td data-label="Current Version"><code>v1.0.0</code></td>
+                <td data-label="Deliverable Artifact"><code>ngx_http_api_discovery_module.so</code></td>
+                <td data-label="Supported Runtime / OS">OpenResty 1.25.3.2 &amp; 1.21.4.3 LTS (<code>x86_64</code>, <code>arm64</code>)</td>
               </tr>
               <tr>
-                <td><a href="#ibmace"><strong>IBM ACE Telemetry (<code>ace-f5-oob-telemetry</code>)</strong></a></td>
-                <td><code>v1.0.0</code></td>
-                <td>Java JAR + <code>CallerCapture</code> / <code>BackendCapture</code> subflows</td>
-                <td>IBM App Connect Enterprise v12 &amp; v13 (JDK 11+)</td>
+                <td data-label="Module"><a href="#ibmace"><strong>IBM ACE Telemetry (<code>ace-f5-oob-telemetry</code>)</strong></a></td>
+                <td data-label="Current Version"><code>v1.0.0</code></td>
+                <td data-label="Deliverable Artifact">Java JAR + <code>CallerCapture</code> / <code>BackendCapture</code> subflows</td>
+                <td data-label="Supported Runtime / OS">IBM App Connect Enterprise v12 &amp; v13 (JDK 11+)</td>
               </tr>
               <tr>
-                <td><a href="#tomcat"><strong>Apache Tomcat Telemetry Filter</strong></a></td>
-                <td><code>v4.0.0</code></td>
-                <td><code>telemetry-filter.jar</code> (+ optional <code>telemetry-agent.jar</code>)</td>
-                <td>Apache Tomcat 10.1+ &amp; 11.0 (Jakarta Servlet 6, JDK 17 &amp; 21)</td>
+                <td data-label="Module"><a href="#tomcat"><strong>Apache Tomcat Telemetry Filter</strong></a></td>
+                <td data-label="Current Version"><code>v4.0.0</code></td>
+                <td data-label="Deliverable Artifact"><code>telemetry-filter.jar</code> (+ optional <code>telemetry-agent.jar</code>)</td>
+                <td data-label="Supported Runtime / OS">Apache Tomcat 10.1+ &amp; 11.0 (Jakarta Servlet 6, JDK 17 &amp; 21)</td>
               </tr>
             </tbody>
           </table>

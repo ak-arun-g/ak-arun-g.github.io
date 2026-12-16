@@ -156,6 +156,16 @@ sudo systemctl status f5-api-discovery-agent`
     root.setAttribute('data-theme', savedTheme);
   }
 
+  if (!savedTheme && window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      let stored = null;
+      try { stored = localStorage.getItem('ew-color-mode'); } catch (err) {}
+      if (stored) return;
+      root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+      syncThemeButton();
+    });
+  }
+
   function isLightActive() {
     return root.getAttribute('data-theme') === 'light';
   }

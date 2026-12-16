@@ -1572,3 +1572,35 @@ p code, li code, td code {
 .cta-line { margin: 1.75rem 0 0; }
 .section[id] { scroll-margin-top: 56px; }
 @media (max-width: 820px) { .steps-row { grid-template-columns: 1fr; } }
+
+/* ---------- UX polish ---------- */
+.brand { white-space: nowrap; }
+.btn:active, .icon-btn:active, .copy-btn:active { transform: translateY(1px); }
+.table-wrap { -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 520px) {
+  .brand span:nth-child(-n+2) { display: none; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* Tables become labelled cards on phones */
+@media (max-width: 680px) {
+  .matrix-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .matrix-table, .matrix-table tbody, .matrix-table tr, .matrix-table td { display: block; width: 100%; }
+  .matrix-table tr { padding: 0.35rem 0; border-bottom: 1px solid var(--border-strong); }
+  .matrix-table tr:last-child { border-bottom: none; }
+  .matrix-table td { display: block; padding: 0.4rem 0.95rem; border-bottom: none; }
+  .matrix-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-subtle);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .matrix-table td:first-child { font-size: 0.95rem; }
+  .matrix-table td > br { display: none; }
+}

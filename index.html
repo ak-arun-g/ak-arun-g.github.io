@@ -13,7 +13,7 @@
   <meta property="og:description" content="Out-of-band API telemetry producers for IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE and Apache Tomcat, plus the Hardened F5 logshipper agent.">
   <meta property="og:url" content="https://ak-arun-g.github.io/">
   <meta name="twitter:card" content="summary">
-  <script>try{var t=localStorage.getItem('ew-color-mode');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem('ew-color-mode')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -464,39 +464,39 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>IBM DataPower</strong><br><code>10.5 LTS / 10.6</code></td>
-                <td><a href="releases.html#datapower"><code>v1.1.0</code></a></td>
-                <td>GatewayScript on MPGW / WSP rules (<code>NULL</code> output)</td>
-                <td><code>results-async</code> fire-and-forget + 3s health watcher</td>
-                <td><code>async</code> (HTTP), <code>file</code></td>
+                <td data-label="Runtime"><strong>IBM DataPower</strong><br><code>10.5 LTS / 10.6</code></td>
+                <td data-label="Latest Release"><a href="releases.html#datapower"><code>v1.1.0</code></a></td>
+                <td data-label="Integration Mechanism">GatewayScript on MPGW / WSP rules (<code>NULL</code> output)</td>
+                <td data-label="Request-Thread Decoupling"><code>results-async</code> fire-and-forget + 3s health watcher</td>
+                <td data-label="Export Modes"><code>async</code> (HTTP), <code>file</code></td>
               </tr>
               <tr>
-                <td><strong>Apache HTTPD</strong><br><code>2.4 (event/worker)</code></td>
-                <td><a href="releases.html#httpd"><code>v1.0.0</code></a></td>
-                <td>Native C filter module (<code>mod_f5_telemetry</code>)</td>
-                <td>Per-child bounded arena + <code>trylock</code> exporter thread</td>
-                <td><code>nfs</code> (<code>*.seg.json</code>), <code>direct</code></td>
+                <td data-label="Runtime"><strong>Apache HTTPD</strong><br><code>2.4 (event/worker)</code></td>
+                <td data-label="Latest Release"><a href="releases.html#httpd"><code>v1.0.0</code></a></td>
+                <td data-label="Integration Mechanism">Native C filter module (<code>mod_f5_telemetry</code>)</td>
+                <td data-label="Request-Thread Decoupling">Per-child bounded arena + <code>trylock</code> exporter thread</td>
+                <td data-label="Export Modes"><code>nfs</code> (<code>*.seg.json</code>), <code>direct</code></td>
               </tr>
               <tr>
-                <td><strong>NGINX / OpenResty</strong><br><code>1.25.3 / 1.21.4 LTS</code></td>
-                <td><a href="releases.html#openresty"><code>v1.0.0</code></a></td>
-                <td><code>ngx_http_api_discovery_module</code> filter chain</td>
-                <td>Non-blocking final-buffer subrequest (<code>/send_log_F5</code>)</td>
-                <td>Async HTTP → <code>telemetry.log</code></td>
+                <td data-label="Runtime"><strong>NGINX / OpenResty</strong><br><code>1.25.3 / 1.21.4 LTS</code></td>
+                <td data-label="Latest Release"><a href="releases.html#openresty"><code>v1.0.0</code></a></td>
+                <td data-label="Integration Mechanism"><code>ngx_http_api_discovery_module</code> filter chain</td>
+                <td data-label="Request-Thread Decoupling">Non-blocking final-buffer subrequest (<code>/send_log_F5</code>)</td>
+                <td data-label="Export Modes">Async HTTP → <code>telemetry.log</code></td>
               </tr>
               <tr>
-                <td><strong>IBM ACE</strong><br><code>v12 / v13 Flows</code></td>
-                <td><a href="releases.html#ibmace"><code>v1.0.0</code></a></td>
-                <td><code>CallerCapture</code> &amp; <code>BackendCapture</code> subflows</td>
-                <td>4 protection gates + lock-free CAS queue (write p99 ≤ 10 ms)</td>
-                <td><code>Direct</code>, <code>NFS</code> (<code>*.seg.json</code>)</td>
+                <td data-label="Runtime"><strong>IBM ACE</strong><br><code>v12 / v13 Flows</code></td>
+                <td data-label="Latest Release"><a href="releases.html#ibmace"><code>v1.0.0</code></a></td>
+                <td data-label="Integration Mechanism"><code>CallerCapture</code> &amp; <code>BackendCapture</code> subflows</td>
+                <td data-label="Request-Thread Decoupling">4 protection gates + lock-free CAS queue (write p99 ≤ 10 ms)</td>
+                <td data-label="Export Modes"><code>Direct</code>, <code>NFS</code> (<code>*.seg.json</code>)</td>
               </tr>
               <tr>
-                <td><strong>Apache Tomcat</strong><br><code>10.1+ / 11.0</code></td>
-                <td><a href="releases.html#tomcat"><code>v4.0.0</code></a></td>
-                <td>Drop-in JAR via Jakarta <code>ServletContainerInitializer</code></td>
-                <td>Bounded lock-free enqueue + background sink writers</td>
-                <td><code>file</code>, <code>nfs</code>, <code>http(s)</code>, <code>both</code>, <code>https-fallback</code></td>
+                <td data-label="Runtime"><strong>Apache Tomcat</strong><br><code>10.1+ / 11.0</code></td>
+                <td data-label="Latest Release"><a href="releases.html#tomcat"><code>v4.0.0</code></a></td>
+                <td data-label="Integration Mechanism">Drop-in JAR via Jakarta <code>ServletContainerInitializer</code></td>
+                <td data-label="Request-Thread Decoupling">Bounded lock-free enqueue + background sink writers</td>
+                <td data-label="Export Modes"><code>file</code>, <code>nfs</code>, <code>http(s)</code>, <code>both</code>, <code>https-fallback</code></td>
               </tr>
             </tbody>
           </table>
