@@ -225,11 +225,29 @@ sudo systemctl status f5-api-discovery-agent`
       });
     }
 
-    const topBtn = document.getElementById('to-top');
-    if (topBtn) {
-      window.addEventListener('scroll', () => { topBtn.hidden = window.scrollY < 600; }, { passive: true });
-      topBtn.addEventListener('click', () => window.scrollTo({ top: 0 }));
-    }
+  }
+
+  // Back to top (all pages)
+  const topBtn = document.getElementById('to-top');
+  if (topBtn) {
+    window.addEventListener('scroll', () => { topBtn.hidden = window.scrollY < 600; }, { passive: true });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0 }));
+  }
+
+  // Main page: highlight current section in the header nav
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if (navAnchors.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          navAnchors.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
+        }
+      });
+    }, { rootMargin: '-80px 0px -60% 0px' });
+    navAnchors.forEach((a) => {
+      const sec = document.getElementById(a.getAttribute('href').slice(1));
+      if (sec) spy.observe(sec);
+    });
   }
 
   // Copy to Clipboard
