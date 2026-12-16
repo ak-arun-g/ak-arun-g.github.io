@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>East-West API Telemetry — Out-of-Band F5 Distributed Cloud Discovery</title>
-  <meta name="description" content="Out-of-band HTTP/API telemetry producers for IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE, and Apache Tomcat, shipped via the Hardened F5 logshipper agent (F5 API Discovery Agent) to F5 Distributed Cloud Customer Edge.">
+  <title>East-West API Telemetry — Architecture &amp; Product Documentation</title>
+  <meta name="description" content="Architecture, release notes, and technical specifications for the East-West Out-of-Band API Telemetry suite across IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE, Apache Tomcat, and the Hardened F5 logshipper agent (F5 API Discovery Agent).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -15,7 +15,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#">
+      <a class="brand" href="index.html">
         <span>ak-arun-g</span>
         <span class="brand-slash">/</span>
         <span>east-west-telemetry</span>
@@ -23,18 +23,16 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#architecture">Topology</a>
-        <a href="#repositories">Repositories</a>
+        <a href="#repositories">Modules</a>
         <a href="#matrix">Runtime Matrix</a>
         <a href="#contract">Schema &amp; Invariants</a>
+        <a href="releases.html">Release Notes</a>
       </nav>
 
       <div class="header-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme"></button>
-        <a class="btn btn-secondary btn-sm" href="https://github.com/ak-arun-g" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.39-3.88-1.39-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-          </svg>
-          <span>GitHub</span>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">
+          Request Access
         </a>
       </div>
     </div>
@@ -44,7 +42,7 @@
     <!-- Technical Masthead -->
     <section class="hero">
       <div class="container">
-        <div class="hero-meta">Out-of-Band API Telemetry · Apache-2.0 · F5 Distributed Cloud Customer Edge</div>
+        <div class="hero-meta">Product Documentation &amp; Architecture · Proprietary (Invite-Only Repositories) · F5 Distributed Cloud CE</div>
         <h1>East-West API Discovery &amp; Telemetry</h1>
         <p class="hero-lead">
           Non-blocking HTTP/API telemetry producers across five enterprise runtimes —
@@ -56,7 +54,8 @@
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="#architecture">Inspect Architecture Flow</a>
-          <a class="btn btn-secondary" href="#repositories">View 6 Repositories</a>
+          <a class="btn btn-secondary" href="releases.html">View Release Notes</a>
+          <a class="btn btn-secondary" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">Request Code / Package Access</a>
         </div>
 
         <div class="spec-bar" aria-label="Technical specifications">
@@ -65,7 +64,7 @@
             <span class="spec-val">Zero blocking disk or socket I/O</span>
           </div>
           <div class="spec-item">
-            <span class="spec-key">Coverage</span>
+            <span class="spec-key">Product Suite</span>
             <span class="spec-val">5 runtime connectors + 1 shipper RPM</span>
           </div>
           <div class="spec-item">
@@ -73,8 +72,8 @@
             <span class="spec-val">13-field JSON-lines (redacted headers)</span>
           </div>
           <div class="spec-item">
-            <span class="spec-key">Verification</span>
-            <span class="spec-val">Docker E2E &amp; fault-injected <code>make bench</code></span>
+            <span class="spec-key">Distribution</span>
+            <span class="spec-val">Controlled repository &amp; package access</span>
           </div>
         </div>
       </div>
@@ -88,14 +87,14 @@
           <h2>5 Runtime Connectors → F5 API Discovery Agent → F5 XC CE</h2>
           <p>
             Select any runtime producer or the shipper hub below (or use arrow keys) to trace its capture hook,
-            backpressure boundary, transport channel, and repository build targets.
+            backpressure boundary, deployment layout, and module release notes.
           </p>
         </div>
 
         <div class="arch-shell">
           <div class="arch-toolbar">
             <p class="arch-toolbar-hint">
-              <strong>Interactive Topology:</strong> Click a component to isolate its path and inspect quick-start commands.
+              <strong>Interactive Topology:</strong> Click a component to isolate its path and inspect configuration details.
             </p>
             <button id="arch-overview-btn" class="arch-reset-btn" type="button" aria-pressed="true">
               All Runtimes (Overview)
@@ -131,7 +130,7 @@
                     <span class="node-title">NGINX / OpenResty</span>
                     <span class="node-meta">ngx_http_api_discovery_module · Subrequest</span>
                   </span>
-                  <span class="node-pill">C + Lab</span>
+                  <span class="node-pill">v1.0.0</span>
                 </button>
 
                 <button class="arch-node-btn" type="button" role="tab" aria-selected="false" data-node-id="ibmace">
@@ -139,7 +138,7 @@
                     <span class="node-title">IBM ACE v12 / v13</span>
                     <span class="node-meta">ace-f5-oob-telemetry · 4-Gate CAS Subflows</span>
                   </span>
-                  <span class="node-pill">Java</span>
+                  <span class="node-pill">v1.0.0</span>
                 </button>
 
                 <button class="arch-node-btn" type="button" role="tab" aria-selected="false" data-node-id="tomcat">
@@ -147,7 +146,7 @@
                     <span class="node-title">Apache Tomcat 10.1+ / 11</span>
                     <span class="node-meta">Drop-in Jakarta SCI JAR · 5 Sink Modes</span>
                   </span>
-                  <span class="node-pill">Java 17/21</span>
+                  <span class="node-pill">v4.0.0</span>
                 </button>
               </div>
             </div>
@@ -179,7 +178,7 @@
                 <button class="arch-node-btn agent-hub-btn" type="button" role="tab" aria-selected="false" data-node-id="agent">
                   <span class="node-main">
                     <span class="node-title">Hardened F5 logshipper agent</span>
-                    <span class="node-meta">F5 API Discovery Agent (<code>f5-api-discovery-agent</code>)</span>
+                    <span class="node-meta">F5 API Discovery Agent · v1.1.0 RPM</span>
                   </span>
                   <div class="agent-specs">
                     <span class="spec-tag">RHEL/Rocky/Alma 8 &amp; 9</span>
@@ -219,7 +218,7 @@
           <!-- Dynamic Inspector Panel -->
           <div id="arch-inspector" class="arch-inspector" role="tabpanel" aria-live="polite">
             <div>
-              <div id="insp-eyebrow" class="inspector-eyebrow">End-to-End Data Path · All 6 Repositories</div>
+              <div id="insp-eyebrow" class="inspector-eyebrow">End-to-End Data Path · 6 Proprietary Modules</div>
               <h3 id="insp-title">Out-of-Band API Discovery Pipeline</h3>
               <p id="insp-desc" class="inspector-desc"></p>
 
@@ -239,18 +238,18 @@
               </div>
 
               <div class="inspector-links">
-                <a id="insp-repo-link" class="btn btn-primary btn-sm" href="https://github.com/ak-arun-g/f5-api-discovery-agent" target="_blank" rel="noopener noreferrer">
-                  f5-api-discovery-agent repository ↗
+                <a id="insp-release-link" class="btn btn-primary btn-sm" href="releases.html">
+                  All Module Release Notes →
                 </a>
-                <a id="insp-commits-link" class="btn btn-secondary btn-sm" href="https://github.com/ak-arun-g?tab=repositories" target="_blank" rel="noopener noreferrer">
-                  Commit history ↗
+                <a id="insp-repo-link" class="btn btn-secondary btn-sm" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">
+                  Request Repository Access
                 </a>
               </div>
             </div>
 
             <div class="code-panel">
               <div class="code-header">
-                <span id="insp-code-title">Quick start</span>
+                <span id="insp-code-title">Deployment reference</span>
                 <button class="copy-btn" type="button" data-copy-target="insp-code">Copy</button>
               </div>
               <pre><code id="insp-code"></code></pre>
@@ -260,15 +259,15 @@
       </div>
     </section>
 
-    <!-- Repositories Directory -->
+    <!-- Modules Directory -->
     <section id="repositories" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-label">02 / Source Repositories</span>
-          <h2>Project Index</h2>
+          <span class="section-label">02 / Product Modules</span>
+          <h2>Module Index &amp; Release Tracking</h2>
           <p>
-            Six modular repositories sharing the 13-field JSON-lines telemetry contract. Deploy the
-            Hardened F5 logshipper agent alongside the connectors matching your runtime environment.
+            Six modular components sharing the 13-field JSON-lines telemetry contract. Source repositories are
+            private and provisioned per customer or evaluation engagement; release notes and architecture specs are tracked publicly below.
           </p>
         </div>
 
@@ -276,13 +275,11 @@
           <!-- 1. DataPower -->
           <article class="repo-card">
             <div class="repo-top">
-              <span class="role-tag">Producer</span>
-              <span>GatewayScript · Python Lab</span>
+              <span class="role-tag">Producer · v1.1.0</span>
+              <span>GatewayScript · DataPower 10.5/10.6</span>
             </div>
             <h3>IBM DataPower API Telemetry</h3>
-            <a class="repo-slug" href="https://github.com/ak-arun-g/east-west-datapower-public" target="_blank" rel="noopener noreferrer">
-              ak-arun-g/east-west-datapower-public
-            </a>
+            <span class="repo-slug">Module: east-west-datapower</span>
             <p class="repo-summary">
               Out-of-band API telemetry for IBM DataPower Gateway (10.5 LTS / 10.6) supporting Multi-Protocol Gateway (MPGW) and Web Service Proxy (WSP) using native appliance features only.
             </p>
@@ -292,21 +289,19 @@
               <li>3-second scheduled health watcher disables capture on downstream fault</li>
             </ul>
             <div class="repo-footer">
-              <a href="https://github.com/ak-arun-g/east-west-datapower-public" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-datapower-public/commits?author=ak-arun-g" target="_blank" rel="noopener noreferrer">Commits →</a>
+              <a href="releases.html#datapower">Release Notes (v1.1.0) →</a>
+              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-datapower-public" target="_blank" rel="noopener noreferrer" title="Requires collaborator access">Private Repo ↗</a>
             </div>
           </article>
 
           <!-- 2. Apache HTTPD -->
           <article class="repo-card">
             <div class="repo-top">
-              <span class="role-tag">Producer</span>
-              <span>C · Apache HTTPD 2.4</span>
+              <span class="role-tag">Producer · v1.0.0</span>
+              <span>C Module · Apache HTTPD 2.4</span>
             </div>
             <h3>Apache HTTPD Module (<code>mod_f5_telemetry</code>)</h3>
-            <a class="repo-slug" href="https://github.com/ak-arun-g/east-west-apachehttpd-public" target="_blank" rel="noopener noreferrer">
-              ak-arun-g/east-west-apachehttpd-public
-            </a>
+            <span class="repo-slug">Module: east-west-apachehttpd</span>
             <p class="repo-summary">
               Native Apache HTTPD 2.4 C module for <code>mpm_event</code> and <code>mpm_worker</code> that copies API headers and bodies into a bounded per-child arena with zero request-thread I/O.
             </p>
@@ -316,45 +311,41 @@
               <li>Accounted against <code>TelemetryChildMemoryBudgetBytes</code></li>
             </ul>
             <div class="repo-footer">
-              <a href="https://github.com/ak-arun-g/east-west-apachehttpd-public" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-apachehttpd-public/commits?author=ak-arun-g" target="_blank" rel="noopener noreferrer">Commits →</a>
+              <a href="releases.html#httpd">Release Notes (v1.0.0) →</a>
+              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-apachehttpd-public" target="_blank" rel="noopener noreferrer" title="Requires collaborator access">Private Repo ↗</a>
             </div>
           </article>
 
           <!-- 3. Hardened F5 logshipper agent (F5 API Discovery Agent) -->
           <article class="repo-card">
             <div class="repo-top">
-              <span class="role-tag role-tag-hub">Shipper Hub</span>
-              <span>Shell · RPM · systemd</span>
+              <span class="role-tag role-tag-hub">Shipper Hub · v1.1.0</span>
+              <span>RPM · systemd · Multi-Arch</span>
             </div>
             <h3>Hardened F5 logshipper agent (F5 API Discovery Agent)</h3>
-            <a class="repo-slug" href="https://github.com/ak-arun-g/f5-api-discovery-agent" target="_blank" rel="noopener noreferrer">
-              ak-arun-g/f5-api-discovery-agent
-            </a>
+            <span class="repo-slug">Module: f5-api-discovery-agent</span>
             <p class="repo-summary">
               Offline-installable RPM logshipper with GPG and SHA-256 build-time verification and a hardened <code>systemd</code> unit for HTTPS/mTLS delivery to F5 Distributed Cloud CE.
             </p>
             <ul class="repo-highlights">
               <li>Builds for Rocky/Alma 8 &amp; 9, CentOS Stream 9, AL2 &amp; AL2023</li>
-              <li>Native <code>x86_64</code> and <code>aarch64</code> RPM build &amp; container test suites</li>
+              <li>Native <code>x86_64</code> and <code>aarch64</code> RPM packages &amp; verification suites</li>
               <li>Tails local logs or central read-only multi-server NFS mounts</li>
             </ul>
             <div class="repo-footer">
-              <a href="https://github.com/ak-arun-g/f5-api-discovery-agent" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-              <a class="commit-link" href="https://github.com/ak-arun-g/f5-api-discovery-agent/commits?author=ak-arun-g" target="_blank" rel="noopener noreferrer">Commits →</a>
+              <a href="releases.html#agent">Release Notes (v1.1.0) →</a>
+              <a class="commit-link" href="https://github.com/ak-arun-g/f5-api-discovery-agent" target="_blank" rel="noopener noreferrer" title="Requires collaborator access">Private Repo ↗</a>
             </div>
           </article>
 
           <!-- 4. NGINX / OpenResty -->
           <article class="repo-card">
             <div class="repo-top">
-              <span class="role-tag">Producer</span>
-              <span>C · OpenResty · Python</span>
+              <span class="role-tag">Producer · v1.0.0</span>
+              <span>Dynamic C Module · OpenResty</span>
             </div>
             <h3>NGINX / OpenResty API Discovery</h3>
-            <a class="repo-slug" href="https://github.com/ak-arun-g/east-west-nginx-openresty-public" target="_blank" rel="noopener noreferrer">
-              ak-arun-g/east-west-nginx-openresty-public
-            </a>
+            <span class="repo-slug">Module: east-west-nginx-openresty</span>
             <p class="repo-summary">
               Dynamic module integration (<code>ngx_http_api_discovery_module</code>) for OpenResty capturing API transactions in filter chains and dispatching non-blocking internal subrequests.
             </p>
@@ -364,56 +355,52 @@
               <li>Zero HTTP client errors across dead sink, agent, or CE fault tests</li>
             </ul>
             <div class="repo-footer">
-              <a href="https://github.com/ak-arun-g/east-west-nginx-openresty-public" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-nginx-openresty-public/commits?author=ak-arun-g" target="_blank" rel="noopener noreferrer">Commits →</a>
+              <a href="releases.html#openresty">Release Notes (v1.0.0) →</a>
+              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-nginx-openresty-public" target="_blank" rel="noopener noreferrer" title="Requires collaborator access">Private Repo ↗</a>
             </div>
           </article>
 
           <!-- 5. IBM ACE -->
           <article class="repo-card">
             <div class="repo-top">
-              <span class="role-tag">Producer</span>
-              <span>Java · IBM ACE v12/v13</span>
+              <span class="role-tag">Producer · v1.0.0</span>
+              <span>Java Subflows · IBM ACE v12/v13</span>
             </div>
             <h3>IBM App Connect Enterprise Telemetry</h3>
-            <a class="repo-slug" href="https://github.com/ak-arun-g/east-west-ibmace-public" target="_blank" rel="noopener noreferrer">
-              ak-arun-g/east-west-ibmace-public
-            </a>
+            <span class="repo-slug">Module: east-west-ibmace</span>
             <p class="repo-summary">
               Out-of-band HTTP telemetry subflows (<code>CallerCapture</code> &amp; <code>BackendCapture</code>) for IBM ACE v12/v13 message flows—no business-flow changes and no daemon on the ACE host.
             </p>
             <ul class="repo-highlights">
               <li>Four non-blocking gates with lock-free CAS backpressure queue</li>
-              <li>CI-enforced write p99 ≤ 10 ms even during 503 / 1s-delay faults</li>
-              <li>Verified across 21 use cases: REST, SOAP/XML, fan-out &amp; retries</li>
+              <li>Verified write p99 ≤ 10 ms even during 503 / 1s-delay faults</li>
+              <li>21 live-verified scenarios: REST, SOAP/XML, fan-out &amp; retries</li>
             </ul>
             <div class="repo-footer">
-              <a href="https://github.com/ak-arun-g/east-west-ibmace-public" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-ibmace-public/commits?author=ak-arun-g" target="_blank" rel="noopener noreferrer">Commits →</a>
+              <a href="releases.html#ibmace">Release Notes (v1.0.0) →</a>
+              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-ibmace-public" target="_blank" rel="noopener noreferrer" title="Requires collaborator access">Private Repo ↗</a>
             </div>
           </article>
 
           <!-- 6. Apache Tomcat -->
           <article class="repo-card">
             <div class="repo-top">
-              <span class="role-tag">Producer</span>
+              <span class="role-tag">Producer · v4.0.0</span>
               <span>Java 17/21 · Jakarta Servlet 6</span>
             </div>
             <h3>Apache Tomcat Drop-In Telemetry Filter</h3>
-            <a class="repo-slug" href="https://github.com/ak-arun-g/east-west-apachetomcat-public" target="_blank" rel="noopener noreferrer">
-              ak-arun-g/east-west-apachetomcat-public
-            </a>
+            <span class="repo-slug">Module: east-west-apachetomcat</span>
             <p class="repo-summary">
               Single-JAR drop-in filter for Apache Tomcat 10.1+ &amp; 11.0 (<code>$CATALINA_HOME/lib</code>)—auto-wired via <code>ServletContainerInitializer</code> without modifying <code>web.xml</code>.
             </p>
             <ul class="repo-highlights">
               <li>5 sink modes: <code>file</code>, <code>nfs</code>, <code>http</code>/<code>https</code>, <code>both</code>, <code>https-fallback</code></li>
               <li>Lock-free bounded enqueue on servlet threads; background I/O workers</li>
-              <li>Matrix-tested across Tomcat 10.1 (JDK 17/21) &amp; Tomcat 11.0 (JDK 21)</li>
+              <li>Matrix-verified across Tomcat 10.1 (JDK 17/21) &amp; Tomcat 11.0 (JDK 21)</li>
             </ul>
             <div class="repo-footer">
-              <a href="https://github.com/ak-arun-g/east-west-apachetomcat-public" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-apachetomcat-public/commits?author=ak-arun-g" target="_blank" rel="noopener noreferrer">Commits →</a>
+              <a href="releases.html#tomcat">Release Notes (v4.0.0) →</a>
+              <a class="commit-link" href="https://github.com/ak-arun-g/east-west-apachetomcat-public" target="_blank" rel="noopener noreferrer" title="Requires collaborator access">Private Repo ↗</a>
             </div>
           </article>
         </div>
@@ -434,47 +421,47 @@
             <thead>
               <tr>
                 <th scope="col">Runtime</th>
+                <th scope="col">Latest Release</th>
                 <th scope="col">Integration Mechanism</th>
                 <th scope="col">Request-Thread Decoupling</th>
                 <th scope="col">Export Modes</th>
-                <th scope="col">Test Target</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>IBM DataPower</strong><br><code>10.5 LTS / 10.6</code></td>
+                <td><a href="releases.html#datapower"><code>v1.1.0</code></a></td>
                 <td>GatewayScript on MPGW / WSP rules (<code>NULL</code> output)</td>
                 <td><code>results-async</code> fire-and-forget + 3s health watcher</td>
                 <td><code>async</code> (HTTP), <code>file</code></td>
-                <td><code>make test-all</code></td>
               </tr>
               <tr>
                 <td><strong>Apache HTTPD</strong><br><code>2.4 (event/worker)</code></td>
+                <td><a href="releases.html#httpd"><code>v1.0.0</code></a></td>
                 <td>Native C filter module (<code>mod_f5_telemetry</code>)</td>
                 <td>Per-child bounded arena + <code>trylock</code> exporter thread</td>
                 <td><code>nfs</code> (<code>*.seg.json</code>), <code>direct</code></td>
-                <td><code>make e2e-docker</code></td>
               </tr>
               <tr>
-                <td><strong>NGINX / OpenResty</strong><br><code>Dynamic C Module</code></td>
+                <td><strong>NGINX / OpenResty</strong><br><code>1.25.3 / 1.21.4 LTS</code></td>
+                <td><a href="releases.html#openresty"><code>v1.0.0</code></a></td>
                 <td><code>ngx_http_api_discovery_module</code> filter chain</td>
                 <td>Non-blocking final-buffer subrequest (<code>/send_log_F5</code>)</td>
                 <td>Async HTTP → <code>telemetry.log</code></td>
-                <td><code>make check &amp;&amp; make bench</code></td>
               </tr>
               <tr>
                 <td><strong>IBM ACE</strong><br><code>v12 / v13 Flows</code></td>
+                <td><a href="releases.html#ibmace"><code>v1.0.0</code></a></td>
                 <td><code>CallerCapture</code> &amp; <code>BackendCapture</code> subflows</td>
                 <td>4 protection gates + lock-free CAS queue (write p99 ≤ 10 ms)</td>
                 <td><code>Direct</code>, <code>NFS</code> (<code>*.seg.json</code>)</td>
-                <td><code>make test &amp;&amp; make bench</code></td>
               </tr>
               <tr>
                 <td><strong>Apache Tomcat</strong><br><code>10.1+ / 11.0</code></td>
+                <td><a href="releases.html#tomcat"><code>v4.0.0</code></a></td>
                 <td>Drop-in JAR via Jakarta <code>ServletContainerInitializer</code></td>
                 <td>Bounded lock-free enqueue + background sink writers</td>
                 <td><code>file</code>, <code>nfs</code>, <code>http(s)</code>, <code>both</code>, <code>https-fallback</code></td>
-                <td><code>make check &amp;&amp; make matrix</code></td>
               </tr>
             </tbody>
           </table>
@@ -488,7 +475,7 @@
         <div class="section-header">
           <span class="section-label">04 / Wire Contract &amp; Operational Safety</span>
           <h2>Safety Invariants &amp; 13-Field CE Record Schema</h2>
-          <p>Shared guarantees across all five runtime producers and the JSON-lines record ingested by <code>f5-api-discovery-agent</code>.</p>
+          <p>Shared guarantees across all five runtime producers and the JSON-lines record ingested by the Hardened F5 logshipper agent.</p>
         </div>
 
         <div class="contract-layout">
@@ -543,17 +530,18 @@
     <div class="container footer-inner">
       <div>
         <p class="disclaimer">
-          Community open-source engineering suite licensed under Apache-2.0. Not affiliated with, endorsed, or supported by F5, Inc., IBM, the Apache Software Foundation, OpenResty, or Fluent Bit. Trademarks belong to their respective owners.
+          <strong>Proprietary Software — All Rights Reserved.</strong> Source repositories and build artifacts are restricted to authorized customers and evaluation partners. Independent engineering product; not affiliated with or endorsed by F5, Inc., IBM, the Apache Software Foundation, OpenResty, or Fluent Bit. Trademarks belong to their respective owners.
         </p>
-        <p style="margin:0;">Maintained by <a href="https://github.com/ak-arun-g" target="_blank" rel="noopener noreferrer">@ak-arun-g</a>.</p>
+        <p style="margin:0;">Maintained by <a href="https://github.com/ak-arun-g" target="_blank" rel="noopener noreferrer">@ak-arun-g</a> · <a href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">Request Repository Access</a></p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/ak-arun-g/f5-api-discovery-agent" target="_blank" rel="noopener noreferrer">f5-api-discovery-agent</a>
-        <a href="https://github.com/ak-arun-g/east-west-datapower-public" target="_blank" rel="noopener noreferrer">datapower</a>
-        <a href="https://github.com/ak-arun-g/east-west-apachehttpd-public" target="_blank" rel="noopener noreferrer">httpd</a>
-        <a href="https://github.com/ak-arun-g/east-west-nginx-openresty-public" target="_blank" rel="noopener noreferrer">openresty</a>
-        <a href="https://github.com/ak-arun-g/east-west-ibmace-public" target="_blank" rel="noopener noreferrer">ibmace</a>
-        <a href="https://github.com/ak-arun-g/east-west-apachetomcat-public" target="_blank" rel="noopener noreferrer">tomcat</a>
+        <a href="releases.html">Release Notes</a>
+        <a href="releases.html#agent">Agent</a>
+        <a href="releases.html#datapower">DataPower</a>
+        <a href="releases.html#httpd">HTTPD</a>
+        <a href="releases.html#openresty">OpenResty</a>
+        <a href="releases.html#ibmace">IBM ACE</a>
+        <a href="releases.html#tomcat">Tomcat</a>
       </div>
     </div>
   </footer>

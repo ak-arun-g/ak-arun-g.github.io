@@ -1,133 +1,153 @@
-// East-West API Telemetry — Interactive Topology & Controls
+// East-West API Telemetry — Interactive Topology, Theme & Controls
 (() => {
   const NODES = {
     overview: {
-      eyebrow: 'End-to-End Data Path · All 6 Repositories',
+      eyebrow: 'End-to-End Data Path · 6 Proprietary Modules',
       title: 'Out-of-Band API Discovery Pipeline',
       desc: 'Five runtime connectors capture HTTP/API transactions off the critical request path, emit 13-field JSON-lines records with redacted credentials, and hand off I/O to background threads or fire-and-forget channels. The Hardened F5 logshipper agent (F5 API Discovery Agent) tails local or shared NFS segments (or receives async HTTP batches) and forwards records over mutual TLS to F5 Distributed Cloud Customer Edge (CE).',
       mechanism: 'In-process runtime hooks (GatewayScript, C filters, Java subflows, Jakarta SCI)',
       isolation: 'Zero request-thread blocking I/O; bounded queues drop telemetry before impacting clients',
       transport: 'Local JSONL / Atomic NFS *.seg.json / Async HTTP -> HTTPS mTLS -> F5 XC CE',
-      repoUrl: 'https://github.com/ak-arun-g/f5-api-discovery-agent',
-      repoLabel: 'f5-api-discovery-agent repository',
-      commitsUrl: 'https://github.com/ak-arun-g?tab=repositories',
+      releaseUrl: 'releases.html',
+      releaseLabel: 'All Module Release Notes',
+      repoUrl: 'https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml',
+      repoLabel: 'Request Repository Access',
       lanes: ['file', 'async'],
-      codeTitle: 'Build & verify the Hardened F5 logshipper agent RPM',
-      code: `git clone https://github.com/ak-arun-g/f5-api-discovery-agent.git
-cd f5-api-discovery-agent
-make rpm         # builds dist/f5-api-discovery-agent.rpm (EL8/9, AL2/2023, x86_64/aarch64)
-make e2e         # sample 13-field segments -> agent -> mock F5 CE verification`
+      codeTitle: 'Production deployment workflow (RPM shipper + runtime connector)',
+      code: `# 1. Install the signed/verified Hardened F5 logshipper agent RPM on collector or host
+sudo dnf install -y ./f5-api-discovery-agent-1.1.0-1.0.el9.x86_64.rpm
+sudo systemctl enable --now f5-api-discovery-agent
+
+# 2. Configure mTLS certificates & CE token in /etc/f5-api-discovery-agent/agent.env
+# 3. Enable your runtime connector (DataPower, HTTPD, OpenResty, IBM ACE, or Tomcat)`
     },
     datapower: {
-      eyebrow: 'Stage 1 Producer · IBM DataPower Gateway (v1.1.0)',
-      title: 'east-west-datapower-public',
+      eyebrow: 'Stage 1 Producer · IBM DataPower Gateway · Latest: v1.1.0',
+      title: 'IBM DataPower API Telemetry',
       desc: 'Captures JSON, XML, SOAP 1.1, and SOAP 1.2 API transactions on IBM DataPower Gateway (10.5 LTS / 10.6 MPGW & WSP) using built-in GatewayScript actions writing to NULL outputs—no sidecar or appliance agent.',
       mechanism: 'telemetry_request.js & telemetry_response.js on MPGW / WSP rules (NULL output)',
       isolation: 'Fire-and-forget results-async + 3s scheduled healthcheck gate (auto OFF/ON)',
       transport: 'async mode (results-async -> HTTP input) or file mode (log target -> tail)',
+      releaseUrl: 'releases.html#datapower',
+      releaseLabel: 'DataPower v1.1.0 Release Notes',
       repoUrl: 'https://github.com/ak-arun-g/east-west-datapower-public',
-      repoLabel: 'east-west-datapower-public',
-      commitsUrl: 'https://github.com/ak-arun-g/east-west-datapower-public/commits?author=ak-arun-g',
+      repoLabel: 'Authorized Repo ↗',
       lanes: ['file', 'async'],
-      codeTitle: 'DataPower lab quick start',
-      code: `git clone https://github.com/ak-arun-g/east-west-datapower-public.git
-cd east-west-datapower-public
-make up                # start DataPower + shipper + CE stand-in (async mode)
-make test              # run MPGW + WSP functional & resilience suites
-make config MODE=file  # switch to file delivery (~3s, no restart)`
+      codeTitle: 'DataPower MPGW / WSP runtime deployment',
+      code: `# Shipped artifacts (installed to DataPower local:/// — no sidecar or agent)
+local:///telemetry_request.js       # request capture action -> output NULL
+local:///telemetry_response.js      # 13-field record builder -> results-async / log target
+local:///telemetry_healthcheck.js   # 3s scheduled rule -> auto circuit-breaker ON/OFF`
     },
     httpd: {
-      eyebrow: 'Stage 1 Producer · Apache HTTPD 2.4 (v1.0.0)',
-      title: 'east-west-apachehttpd-public (mod_f5_telemetry)',
+      eyebrow: 'Stage 1 Producer · Apache HTTPD 2.4 · Latest: v1.0.0',
+      title: 'Apache HTTPD Module (mod_f5_telemetry)',
       desc: 'Native C module for Apache HTTPD 2.4 (mpm_event / mpm_worker) that copies request/response bytes transparently through input/output filters while preserving sendfile for static files.',
       mechanism: 'Pass-through input/output C filters + bounded per-child memory budget arena',
       isolation: 'Non-blocking trylock enqueue to per-child exporter thread; oversize bodies rejected cleanly',
       transport: 'nfs mode (atomic rename -> *.seg.json) or direct mode (batched HTTPS JSON POST)',
+      releaseUrl: 'releases.html#httpd',
+      releaseLabel: 'HTTPD v1.0.0 Release Notes',
       repoUrl: 'https://github.com/ak-arun-g/east-west-apachehttpd-public',
-      repoLabel: 'east-west-apachehttpd-public',
-      commitsUrl: 'https://github.com/ak-arun-g/east-west-apachehttpd-public/commits?author=ak-arun-g',
+      repoLabel: 'Authorized Repo ↗',
       lanes: ['file', 'async'],
-      codeTitle: 'Apache HTTPD module quick start',
-      code: `git clone https://github.com/ak-arun-g/east-west-apachehttpd-public.git
-cd east-west-apachehttpd-public
-make test        # unit tests + failure matrix (NFS stall, collector outage, queue pressure)
-make e2e-docker  # Docker lab: Apache HTTPD + shipper + mock CE`
+      codeTitle: 'Apache HTTPD module configuration snippet',
+      code: `LoadModule f5_telemetry_module modules/mod_f5_telemetry.so
+
+TelemetryEnabled On
+TelemetryExportMode nfs
+TelemetryNfsMountPath /var/telemetry/nfs
+TelemetryChildMemoryBudgetBytes 67108864
+# Verify configuration and check per-child counters at /f5-telemetry-status
+apachectl configtest`
     },
     openresty: {
-      eyebrow: 'Stage 1 Producer · NGINX / OpenResty',
-      title: 'east-west-nginx-openresty-public',
-      desc: 'Dynamic C module integration (ngx_http_api_discovery_module) for OpenResty that hooks into header_filter and body_filter chains and dispatches a non-blocking internal subrequest on the final buffer.',
+      eyebrow: 'Stage 1 Producer · NGINX / OpenResty · Latest: v1.0.0',
+      title: 'NGINX / OpenResty API Discovery',
+      desc: 'Dynamic C module integration (ngx_http_api_discovery_module) for OpenResty (1.25.3.2 & 1.21.4.3 LTS) that hooks into header_filter and body_filter chains and dispatches a non-blocking internal subrequest on the final buffer.',
       mechanism: 'ngx_http_api_discovery_module C filter chain + internal /send_log_F5 subrequest',
-      isolation: 'CI-gated p50 overhead <= 3.0ms (no body) / <= 10.0ms (5KB body); 0 client errors on sink failure',
+      isolation: 'Gated p50 overhead <= 3.0ms (no body) / <= 10.0ms (5KB body); 0 client errors on sink failure',
       transport: 'Async subrequest -> log-sink (/var/log/telemetry/telemetry.log) -> Agent tail',
+      releaseUrl: 'releases.html#openresty',
+      releaseLabel: 'OpenResty v1.0.0 Release Notes',
       repoUrl: 'https://github.com/ak-arun-g/east-west-nginx-openresty-public',
-      repoLabel: 'east-west-nginx-openresty-public',
-      commitsUrl: 'https://github.com/ak-arun-g/east-west-nginx-openresty-public/commits?author=ak-arun-g',
+      repoLabel: 'Authorized Repo ↗',
       lanes: ['file', 'async'],
-      codeTitle: 'OpenResty integration quick start',
-      code: `git clone https://github.com/ak-arun-g/east-west-nginx-openresty-public.git
-cd east-west-nginx-openresty-public
-make build && make up
-make check       # e2e + 13-field schema validation + fault resilience suite
-make bench       # verify latency & fault-injection performance gates`
+      codeTitle: 'OpenResty dynamic module configuration',
+      code: `load_module modules/ngx_http_api_discovery_module.so;
+
+http {
+    api_discovery on;
+    api_discovery_max_body_size 5120;
+
+    location = /send_log_F5 {
+        internal;
+        proxy_read_timeout 2s;
+        proxy_pass http://127.0.0.1:9091/telemetry;
+    }
+}`
     },
     ibmace: {
-      eyebrow: 'Stage 1 Producer · IBM App Connect Enterprise v12/v13',
-      title: 'east-west-ibmace-public (ace-f5-oob-telemetry)',
+      eyebrow: 'Stage 1 Producer · IBM ACE v12 / v13 · Latest: v1.0.0',
+      title: 'IBM App Connect Enterprise Telemetry (ace-f5-oob-telemetry)',
       desc: 'Out-of-band HTTP telemetry subflows (CallerCapture & BackendCapture) for IBM ACE v12/v13 message flows—capturing REST/JSON, XML/SOAP, fan-out, and retries with no daemon installed on the ACE host.',
       mechanism: '4-gate pipeline: Eligibility/Sampling -> Size/Base64 -> Lock-free CAS Queue -> Async Thread',
       isolation: 'ACE worker threads never perform I/O or contended locks; write p99 <= 10ms under 503 faults',
       transport: 'Direct mode (append telemetry.log) or Multi-server NFS mode (*.seg.json)',
+      releaseUrl: 'releases.html#ibmace',
+      releaseLabel: 'IBM ACE v1.0.0 Release Notes',
       repoUrl: 'https://github.com/ak-arun-g/east-west-ibmace-public',
-      repoLabel: 'east-west-ibmace-public',
-      commitsUrl: 'https://github.com/ak-arun-g/east-west-ibmace-public/commits?author=ak-arun-g',
+      repoLabel: 'Authorized Repo ↗',
       lanes: ['file'],
-      codeTitle: 'IBM ACE telemetry quick start',
-      code: `git clone https://github.com/ak-arun-g/east-west-ibmace-public.git
-cd east-west-ibmace-public
-make doctor      # check Docker & Python 3.9+ prerequisites
-make test        # run 14-test integration suite
-make bench       # verify write p99 <= 10ms non-blocking guarantee`
+      codeTitle: 'IBM ACE v12/v13 integration architecture',
+      code: `# Attach non-blocking subflows to message flow nodes (no business-logic edits):
+HTTPInput  ──► CallerCapture.subflow  (optional ingress capture)
+HTTPRequest ─► BackendCapture.subflow (east-west upstream capture)
+
+# 4 protection gates enforce write p99 <= 10ms -> background writer -> *.seg.json`
     },
     tomcat: {
-      eyebrow: 'Stage 1 Producer · Apache Tomcat 10.1+ / 11.0',
-      title: 'east-west-apachetomcat-public',
-      desc: 'Jakarta Servlet 6 drop-in telemetry JAR. Copy telemetry-filter.jar into $CATALINA_HOME/lib—auto-registered via ServletContainerInitializer without web.xml or application changes.',
+      eyebrow: 'Stage 1 Producer · Apache Tomcat 10.1+ / 11.0 · Latest: v4.0.0',
+      title: 'Apache Tomcat Drop-In Telemetry Filter',
+      desc: 'Jakarta Servlet 6 drop-in telemetry JAR (telemetry-filter.jar). Copy one JAR into $CATALINA_HOME/lib—auto-registered via ServletContainerInitializer without web.xml or application changes.',
       mechanism: 'ServletContainerInitializer auto-filter + lock-free bounded in-memory queue',
       isolation: 'Background writer threads absorb slow disk/NFS/HTTPS; drops are counted, client max RTT gated',
       transport: '5 output modes: file, nfs, http/https (mTLS micro-batch), both, and https-fallback',
+      releaseUrl: 'releases.html#tomcat',
+      releaseLabel: 'Tomcat v4.0.0 Release Notes',
       repoUrl: 'https://github.com/ak-arun-g/east-west-apachetomcat-public',
-      repoLabel: 'east-west-apachetomcat-public',
-      commitsUrl: 'https://github.com/ak-arun-g/east-west-apachetomcat-public/commits?author=ak-arun-g',
+      repoLabel: 'Authorized Repo ↗',
       lanes: ['file', 'async'],
-      codeTitle: 'Apache Tomcat filter quick start',
-      code: `git clone https://github.com/ak-arun-g/east-west-apachetomcat-public.git
-cd east-west-apachetomcat-public
-make build       # compile + 26 JUnit 5 tests -> build-out/telemetry-filter.jar
-make check       # 20 live API-protocol checks + 2-node shared-volume verification
-make matrix      # test across Tomcat 10.1 (JDK 17/21) & Tomcat 11.0 (JDK 21)`
+      codeTitle: 'Zero-touch Tomcat 10.1+ / 11.0 installation',
+      code: `cp telemetry-filter.jar "$CATALINA_HOME/lib/"
+sudo install -D -m 0644 telemetry.properties /etc/telemetry/telemetry.properties
+echo 'JAVA_OPTS="$JAVA_OPTS -Dtelemetry.config=/etc/telemetry/telemetry.properties"' \\
+  >> "$CATALINA_BASE/bin/setenv.sh"
+sudo systemctl restart tomcat`
     },
     agent: {
-      eyebrow: 'Stage 2 Shipper Hub · Hardened F5 logshipper agent',
-      title: 'f5-api-discovery-agent (F5 API Discovery Agent)',
+      eyebrow: 'Stage 2 Shipper Hub · Latest: v1.1.0-1.0',
+      title: 'Hardened F5 logshipper agent (F5 API Discovery Agent)',
       desc: 'Hardened F5 logshipper agent (F5 API Discovery Agent): an offline-installable RPM logshipper with GPG/SHA-256 package verification and a hardened systemd service unit that ships 13-field telemetry records from any runtime producer to F5 Distributed Cloud CE.',
       mechanism: 'JSON-lines tail / HTTP pipeline + header redaction & 13-field CE formatter',
       isolation: 'Runs out-of-band on dedicated collector/NFS host or isolated systemd cgroup slice',
       transport: 'POST https://<CE_HOST>:<CE_PORT>/logs/third_party_application/access (mTLS + API token)',
+      releaseUrl: 'releases.html#agent',
+      releaseLabel: 'Agent v1.1.0 Release Notes',
       repoUrl: 'https://github.com/ak-arun-g/f5-api-discovery-agent',
-      repoLabel: 'f5-api-discovery-agent',
-      commitsUrl: 'https://github.com/ak-arun-g/f5-api-discovery-agent/commits?author=ak-arun-g',
+      repoLabel: 'Authorized Repo ↗',
       lanes: ['file', 'async'],
-      codeTitle: 'Build & test multi-distro shipper RPMs',
-      code: `git clone https://github.com/ak-arun-g/f5-api-discovery-agent.git
-cd f5-api-discovery-agent
-make rpm DISTRO=rocky9 ARCH=x86_64   # also alma8/9, rocky8, centos9, al2, al2023, aarch64
-make rpm-all                         # build full distro x arch matrix into dist/
-make test                            # lint + Docker E2E + clean-container dnf/yum install test`
+      codeTitle: 'Install & operate the Hardened F5 logshipper agent RPM',
+      code: `# Supported: Rocky/Alma 8 & 9, CentOS Stream 9, Amazon Linux 2 & 2023 (x86_64 & aarch64)
+sudo dnf install -y ./f5-api-discovery-agent-1.1.0-1.0.el9.x86_64.rpm
+
+# Configure mTLS certs & x-volterra-apisec-auth-token in /etc/f5-api-discovery-agent/
+sudo systemctl enable --now f5-api-discovery-agent
+sudo systemctl status f5-api-discovery-agent`
     }
   };
 
-  // Theme Toggle (defaults to neutral dark grey; optional stone-grey light mode)
+  // Theme Toggle (shared across index.html and releases.html)
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('ew-color-mode');
@@ -159,8 +179,29 @@ make test                            # lint + Docker E2E + clean-container dnf/y
     });
   }
 
-  // Interactive Architecture Flow Selection
+  // Copy to Clipboard
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.getAttribute('data-copy-target');
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent.trim());
+        const original = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1500);
+      } catch {
+        btn.textContent = 'Ctrl+C';
+      }
+    });
+  });
+
+  // Interactive Architecture Flow Selection (only runs on index.html where #arch-diagram exists)
   const diagram = document.getElementById('arch-diagram');
+  if (!diagram) return;
+
   const inspector = document.getElementById('arch-inspector');
   const resetBtn = document.getElementById('arch-overview-btn');
   const nodeButtons = Array.from(document.querySelectorAll('[data-node-id]'));
@@ -176,8 +217,8 @@ make test                            # lint + Docker E2E + clean-container dnf/y
     mechanism: document.getElementById('insp-mechanism'),
     isolation: document.getElementById('insp-isolation'),
     transport: document.getElementById('insp-transport'),
+    releaseLink: document.getElementById('insp-release-link'),
     repoLink: document.getElementById('insp-repo-link'),
-    commitsLink: document.getElementById('insp-commits-link'),
     codeTitle: document.getElementById('insp-code-title'),
     code: document.getElementById('insp-code')
   };
@@ -189,12 +230,13 @@ make test                            # lint + Docker E2E + clean-container dnf/y
     if (els.mechanism) els.mechanism.textContent = info.mechanism;
     if (els.isolation) els.isolation.textContent = info.isolation;
     if (els.transport) els.transport.textContent = info.transport;
+    if (els.releaseLink) {
+      els.releaseLink.href = info.releaseUrl;
+      els.releaseLink.textContent = info.releaseLabel + ' →';
+    }
     if (els.repoLink) {
       els.repoLink.href = info.repoUrl;
-      els.repoLink.textContent = info.repoLabel + ' ↗';
-    }
-    if (els.commitsLink) {
-      els.commitsLink.href = info.commitsUrl;
+      els.repoLink.textContent = info.repoLabel;
     }
     if (els.codeTitle) els.codeTitle.textContent = info.codeTitle;
     if (els.code) els.code.textContent = info.code;
@@ -204,9 +246,7 @@ make test                            # lint + Docker E2E + clean-container dnf/y
     const info = NODES[nodeId] || NODES.overview;
     const isOverview = nodeId === 'overview';
 
-    if (diagram) {
-      diagram.setAttribute('data-focused', isOverview ? 'false' : 'true');
-    }
+    diagram.setAttribute('data-focused', isOverview ? 'false' : 'true');
     if (resetBtn) {
       resetBtn.setAttribute('aria-pressed', isOverview ? 'true' : 'false');
     }
@@ -269,25 +309,6 @@ make test                            # lint + Docker E2E + clean-container dnf/y
   if (resetBtn) {
     resetBtn.addEventListener('click', () => selectNode('overview', true));
   }
-
-  // Copy to Clipboard
-  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const targetId = btn.getAttribute('data-copy-target');
-      const target = document.getElementById(targetId);
-      if (!target) return;
-      try {
-        await navigator.clipboard.writeText(target.textContent.trim());
-        const original = btn.textContent;
-        btn.textContent = 'Copied';
-        setTimeout(() => {
-          btn.textContent = original;
-        }, 1500);
-      } catch {
-        btn.textContent = 'Ctrl+C';
-      }
-    });
-  });
 
   selectNode('overview', false);
 })();

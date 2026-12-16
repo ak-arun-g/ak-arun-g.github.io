@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Release Notes — East-West API Telemetry</title>
+  <meta name="description" content="Per-module release notes, version history, supported platforms, and artifact specifications for the East-West Out-of-Band API Telemetry suite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span>ak-arun-g</span>
+        <span class="brand-slash">/</span>
+        <span>east-west-telemetry</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#architecture">Topology</a>
+        <a href="index.html#repositories">Modules</a>
+        <a href="index.html#matrix">Runtime Matrix</a>
+        <a href="index.html#contract">Schema &amp; Invariants</a>
+        <a href="releases.html" aria-current="page">Release Notes</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme"></button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">
+          Request Access
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Masthead -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta">Release History &amp; Compatibility · Semantic Versioning · 6 Product Modules</div>
+        <h1>Module Release Notes</h1>
+        <p class="hero-lead">
+          Version history, deliverable artifacts, platform matrices, and operational boundaries for the
+          <strong>Hardened F5 logshipper agent (F5 API Discovery Agent)</strong> and all five runtime telemetry producers.
+        </p>
+
+        <div class="table-wrap">
+          <table class="matrix-table" aria-label="Current release summary across modules">
+            <thead>
+              <tr>
+                <th scope="col">Module</th>
+                <th scope="col">Current Version</th>
+                <th scope="col">Deliverable Artifact</th>
+                <th scope="col">Supported Runtime / OS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#agent"><strong>Hardened F5 logshipper agent</strong></a></td>
+                <td><code>v1.1.0-1.0</code></td>
+                <td>Offline RPM (<code>x86_64</code>, <code>aarch64</code>)</td>
+                <td>Rocky/Alma 8 &amp; 9, CentOS Stream 9, AL2, AL2023</td>
+              </tr>
+              <tr>
+                <td><a href="#datapower"><strong>IBM DataPower API Telemetry</strong></a></td>
+                <td><code>v1.1.0</code></td>
+                <td>GatewayScript bundle + DP config objects</td>
+                <td>IBM DataPower 10.6.0.6 (10.5 LTS &amp; 10.6 CD; MPGW &amp; WSP)</td>
+              </tr>
+              <tr>
+                <td><a href="#httpd"><strong>Apache HTTPD (<code>mod_f5_telemetry</code>)</strong></a></td>
+                <td><code>v1.0.0</code></td>
+                <td><code>mod_f5_telemetry.so</code> + EL9 RPM</td>
+                <td>Apache HTTPD 2.4 (<code>mpm_event</code>, <code>mpm_worker</code>)</td>
+              </tr>
+              <tr>
+                <td><a href="#openresty"><strong>NGINX / OpenResty API Discovery</strong></a></td>
+                <td><code>v1.0.0</code></td>
+                <td><code>ngx_http_api_discovery_module.so</code></td>
+                <td>OpenResty 1.25.3.2 &amp; 1.21.4.3 LTS (<code>x86_64</code>, <code>arm64</code>)</td>
+              </tr>
+              <tr>
+                <td><a href="#ibmace"><strong>IBM ACE Telemetry (<code>ace-f5-oob-telemetry</code>)</strong></a></td>
+                <td><code>v1.0.0</code></td>
+                <td>Java JAR + <code>CallerCapture</code> / <code>BackendCapture</code> subflows</td>
+                <td>IBM App Connect Enterprise v12 &amp; v13 (JDK 11+)</td>
+              </tr>
+              <tr>
+                <td><a href="#tomcat"><strong>Apache Tomcat Telemetry Filter</strong></a></td>
+                <td><code>v4.0.0</code></td>
+                <td><code>telemetry-filter.jar</code> (+ optional <code>telemetry-agent.jar</code>)</td>
+                <td>Apache Tomcat 10.1+ &amp; 11.0 (Jakarta Servlet 6, JDK 17 &amp; 21)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="module-jump-bar" aria-label="Jump to module release notes">
+          <a class="jump-chip" href="#agent"><span>Agent Hub</span><span class="jump-ver">v1.1.0</span></a>
+          <a class="jump-chip" href="#datapower"><span>IBM DataPower</span><span class="jump-ver">v1.1.0</span></a>
+          <a class="jump-chip" href="#httpd"><span>Apache HTTPD</span><span class="jump-ver">v1.0.0</span></a>
+          <a class="jump-chip" href="#openresty"><span>NGINX / OpenResty</span><span class="jump-ver">v1.0.0</span></a>
+          <a class="jump-chip" href="#ibmace"><span>IBM ACE</span><span class="jump-ver">v1.0.0</span></a>
+          <a class="jump-chip" href="#tomcat"><span>Apache Tomcat</span><span class="jump-ver">v4.0.0</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Per-Module Release Notes -->
+    <section class="section">
+      <div class="container">
+
+        <!-- 1. Hardened F5 logshipper agent -->
+        <article id="agent" class="release-module">
+          <div class="release-module-head">
+            <h2>Hardened F5 logshipper agent (F5 API Discovery Agent)</h2>
+            <span class="release-module-meta">Module: f5-api-discovery-agent · Role: Central Logshipper Hub</span>
+          </div>
+
+          <div class="version-block">
+            <div class="version-header">
+              <div class="version-tag-group">
+                <span class="version-tag">v1.1.0-1.0</span>
+                <span class="version-date">Latest Release</span>
+              </div>
+              <span class="version-artifact">Artifact: f5-api-discovery-agent-1.1.0-1.0.&lt;dist&gt;.&lt;arch&gt;.rpm</span>
+            </div>
+            <div class="release-cols">
+              <div>
+                <h3 class="release-subhead">Highlights &amp; Changes</h3>
+                <ul class="release-list">
+                  <li><span>Added <code>f5-api-discovery-entrypoint</code> wrapper script and updated <code>systemd</code> <code>ExecStart</code> integration.</span></li>
+                  <li><span>Standardized daemon log output under the <code>[f5-api-discovery-agent]</code> tag and suppressed upstream startup banners.</span></li>
+                  <li><span>Preserves byte-for-byte GPG and SHA-256 verified binary identity (<code>__strip</code> disabled) while keeping RPM <code>AutoReqProv</code> shared-library resolution active.</span></li>
+                  <li><span>CI shellcheck lint enforcement and native multi-distro container install/uninstall verification across <code>x86_64</code> and <code>aarch64</code>.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="release-subhead">Compatibility &amp; Scope</h3>
+                <ul class="release-list">
+                  <li><span><strong>Distros:</strong> Rocky 8/9, AlmaLinux 8/9, CentOS Stream 9, Amazon Linux 2 &amp; 2023.</span></li>
+                  <li><span><strong>Permissions:</strong> Dedicated service user/group, <code>0700</code> state directory, <code>0640</code> config templates.</span></li>
+                  <li><span><strong>Boundary:</strong> Oracle Linux is excluded as upstream binary packages are not published for it.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="version-block">
+            <div class="version-header">
+              <div class="version-tag-group">
+                <span class="version-tag version-tag-prev">v0.1.0-beta1</span>
+                <span class="version-date">Initial Packaging Milestone</span>
+              </div>
+              <span class="version-artifact">Initial RPM Spec &amp; E2E Harness</span>
+            </div>
+            <ul class="release-list">
+              <li><span>Initial offline-installable RPM packaging, hardened <code>systemd</code> unit, 13-field CE parser/forwarding template (<code>POST /logs/third_party_application/access</code> over HTTPS/mTLS), and Docker E2E verification stack.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. IBM DataPower -->
+        <article id="datapower" class="release-module">
+          <div class="release-module-head">
+            <h2>IBM DataPower API Telemetry</h2>
+            <span class="release-module-meta">Module: east-west-datapower · Role: Runtime Producer</span>
+          </div>
+
+          <div class="version-block">
+            <div class="version-header">
+              <div class="version-tag-group">
+                <span class="version-tag">v1.1.0</span>
+                <span class="version-date">Latest Release</span>
+              </div>
+              <span class="version-artifact">Artifact: 4 GatewayScript files (local:///) + DataPower config objects</span>
+            </div>
+            <div class="release-cols">
+              <div>
+                <h3 class="release-subhead">Highlights &amp; Changes</h3>
+                <ul class="release-list">
+                  <li><span><strong>Web Service Proxy (WSP) support:</strong> Extended out-of-band telemetry capture to WSP services in addition to Multi-Protocol Gateway (MPGW).</span></li>
+                  <li><span>Captures JSON, XML, SOAP 1.1, and SOAP 1.2 request/response payloads (writing strictly to <code>NULL</code> outputs so live payloads are untouched) plus HTTP metadata for all other content types.</span></li>
+                  <li><span>Runtime-switchable <code>async</code> (<code>results-async</code> fire-and-forget) and <code>file</code> (log target) delivery modes taking effect within ~3 seconds without gateway restart.</span></li>
+                  <li><span>Scheduled 3-second <code>telemetry_healthcheck.js</code> watcher automatically gates capture OFF during downstream outages and restores ON upon recovery.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="release-subhead">Compatibility &amp; Scope</h3>
+                <ul class="release-list">
+                  <li><span><strong>Firmware:</strong> Qualified on IBM DataPower <code>10.6.0.6</code>; compatible with <code>10.5 LTS</code> and <code>10.6 CD</code>.</span></li>
+                  <li><span><strong>Footprint:</strong> Uses built-in appliance features only—no sidecar container or external agent on the DataPower host.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Apache HTTPD -->
+        <article id="httpd" class="release-module">
+          <div class="release-module-head">
+            <h2>Apache HTTPD Module (<code>mod_f5_telemetry</code>)</h2>
+            <span class="release-module-meta">Module: east-west-apachehttpd · Role: Runtime Producer</span>
+          </div>
+
+          <div class="version-block">
+            <div class="version-header">
+              <div class="version-tag-group">
+                <span class="version-tag">v1.0.0</span>
+                <span class="version-date">Latest Release</span>
+              </div>
+              <span class="version-artifact">Artifact: mod_f5_telemetry.so + RHEL 9 RPM spec</span>
+            </div>
+            <div class="release-cols">
+              <div>
+                <h3 class="release-subhead">Highlights &amp; Changes</h3>
+                <ul class="release-list">
+                  <li><span>Native Apache HTTPD 2.4 C module with pass-through input/output filters that preserve kernel <code>sendfile</code> for static responses.</span></li>
+                  <li><span>Bounded per-child memory arena (<code>TelemetryChildMemoryBudgetBytes</code>) with non-blocking <code>trylock</code> enqueue (<code>drop-oldest</code> / <code>drop-newest</code> policies) to a background exporter thread.</span></li>
+                  <li><span>Dual export modes: <code>nfs</code> (atomic temp write + rename to <code>*.seg.json</code>) and <code>direct</code> (batched HTTPS JSON POST with mTLS).</span></li>
+                  <li><span>Built-in <code>/f5-telemetry-status</code> JSON health endpoint exposing per-child capture and drop counters; qualified under ASan/UBSan, TSan, and fault-injection suites.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="release-subhead">Compatibility &amp; Scope</h3>
+                <ul class="release-list">
+                  <li><span><strong>MPM Support:</strong> <code>mpm_event</code> and <code>mpm_worker</code> (<code>mpm_prefork</code> blocked by default unless explicitly overridden via <code>TelemetryAllowPrefork On</code>).</span></li>
+                  <li><span><strong>Oversize Handling:</strong> Payloads exceeding budget are cleanly rejected, never silently truncated.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. NGINX / OpenResty -->
+        <article id="openresty" class="release-module">
+          <div class="release-module-head">
+            <h2>NGINX / OpenResty API Discovery</h2>
+            <span class="release-module-meta">Module: east-west-nginx-openresty · Role: Runtime Producer</span>
+          </div>
+
+          <div class="version-block">
+            <div class="version-header">
+              <div class="version-tag-group">
+                <span class="version-tag">v1.0.0</span>
+                <span class="version-date">Latest Release</span>
+              </div>
+              <span class="version-artifact">Artifact: ngx_http_api_discovery_module.so</span>
+            </div>
+            <div class="release-cols">
+              <div>
+                <h3 class="release-subhead">Highlights &amp; Changes</h3>
+                <ul class="release-list">
+                  <li><span>Dynamic C module hooking <code>header_filter</code> and <code>body_filter</code> chains, triggering a fire-and-forget internal NGINX subrequest (<code>/send_log_F5</code>) on the final response buffer.</span></li>
+                  <li><span>Automated binary configure-signature extraction to match target OpenResty builds cleanly across <code>x86_64</code> and <code>arm64</code>.</span></li>
+                  <li><span>Performance benchmark suite enforcing p50 latency overhead ≤ 3.0 ms (metadata) and ≤ 10.0 ms (5 KB payload), with zero HTTP client errors across dead sink, shipper, or CE faults.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="release-subhead">Compatibility &amp; Scope</h3>
+                <ul class="release-list">
+                  <li><span><strong>Versions:</strong> OpenResty <code>1.25.3.2</code> (Reference) and <code>1.21.4.3</code> (LTS); stock NGINX ABI is separate.</span></li>
+                  <li><span><strong>Boundaries:</strong> HTTP/1.x buffered responses captured up to <code>api_discovery_max_body_size</code>; WebSocket upgrades and gRPC streams are bypassed.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. IBM ACE -->
+        <article id="ibmace" class="release-module">
+          <div class="release-module-head">
+            <h2>IBM App Connect Enterprise Telemetry (<code>ace-f5-oob-telemetry</code>)</h2>
+            <span class="release-module-meta">Module: east-west-ibmace · Role: Runtime Producer</span>
+          </div>
+
+          <div class="version-block">
+            <div class="version-header">
+              <div class="version-tag-group">
+                <span class="version-tag">v1.0.0</span>
+                <span class="version-date">Latest Release</span>
+              </div>
+              <span class="version-artifact">Artifact: ACE Java plugin JAR + CallerCapture &amp; BackendCapture subflows</span>
+            </div>
+            <div class="release-cols">
+              <div>
+                <h3 class="release-subhead">Highlights &amp; Changes</h3>
+                <ul class="release-list">
+                  <li><span>Reusable <code>CallerCapture</code> and <code>BackendCapture</code> subflows capturing full HTTP transactions in IBM ACE message flows without modifying business logic or backend services.</span></li>
+                  <li><span>Four non-blocking protection gates: Eligibility/Sampling, Payload Size/Base64, Lock-Free CAS Backpressure Queue, and Dedicated Background Writer Thread.</span></li>
+                  <li><span>Enforces write p99 ≤ 10 ms on ACE worker threads even during 503 responses and 1-second downstream collector delays.</span></li>
+                  <li><span>Supports single-node <code>Direct</code> (<code>telemetry.log</code>) and multi-server <code>NFS</code> (<code>*.seg.json</code>) output modes with ready-made agent configs.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="release-subhead">Compatibility &amp; Scope</h3>
+                <ul class="release-list">
+                  <li><span><strong>Platform:</strong> IBM App Connect Enterprise <code>v12</code> and <code>v13</code> (JDK 11+); zero host daemon required.</span></li>
+                  <li><span><strong>Protocol Matrix:</strong> 21 verified scenarios including REST/JSON, XML/SOAP, 4xx/5xx, fan-out, and retries (WebSockets, SSE, gRPC excluded).</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Apache Tomcat -->
+        <article id="tomcat" class="release-module">
+          <div class="release-module-head">
+            <h2>Apache Tomcat Drop-In Telemetry Filter</h2>
+            <span class="release-module-meta">Module: east-west-apachetomcat · Role: Runtime Producer</span>
+          </div>
+
+          <div class="version-block">
+            <div class="version-header">
+              <div class="version-tag-group">
+                <span class="version-tag">v4.0.0</span>
+                <span class="version-date">Latest Release (Unified Jakarta Build)</span>
+              </div>
+              <span class="version-artifact">Artifact: telemetry-filter.jar + optional telemetry-agent.jar</span>
+            </div>
+            <div class="release-cols">
+              <div>
+                <h3 class="release-subhead">Highlights &amp; Changes</h3>
+                <ul class="release-list">
+                  <li><span>Unified v4.0 single-JAR drop-in (<code>$CATALINA_HOME/lib/telemetry-filter.jar</code>) auto-registered via Jakarta <code>ServletContainerInitializer</code>—zero <code>web.xml</code> or application code changes.</span></li>
+                  <li><span>Five configurable sink modes: <code>file</code>, <code>nfs</code> (<code>&lt;nfsMountDir&gt;/&lt;serverId&gt;/telemetry.log</code>), <code>http</code>/<code>https</code> (mTLS micro-batches), <code>both</code>, and <code>https-fallback</code> (spills to disk during collector outages).</span></li>
+                  <li><span>Lock-free bounded enqueue on servlet request threads; validated across 26 JUnit 5 tests, 20 live API-protocol checks, 2-node shared volume tests, and lifecycle reload harnesses.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="release-subhead">Compatibility &amp; Scope</h3>
+                <ul class="release-list">
+                  <li><span><strong>Matrix:</strong> Qualified on Tomcat <code>10.1</code> (JDK 17 &amp; JDK 21) and Tomcat <code>11.0</code> (JDK 21) using Jakarta Servlet 6.0.</span></li>
+                  <li><span><strong>Boundaries:</strong> Captures application-read/written textual API bodies up to configured byte caps; rename-based log rotation recommended in production.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="disclaimer">
+          <strong>Proprietary Software — All Rights Reserved.</strong> Source repositories and build artifacts are restricted to authorized customers and evaluation partners. Independent engineering product; not affiliated with or endorsed by F5, Inc., IBM, the Apache Software Foundation, OpenResty, or Fluent Bit.
+        </p>
+        <p style="margin:0;"><a href="index.html">← Back to Architecture Overview</a> · <a href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">Request Repository / Package Access</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="#agent">Agent</a>
+        <a href="#datapower">DataPower</a>
+        <a href="#httpd">HTTPD</a>
+        <a href="#openresty">OpenResty</a>
+        <a href="#ibmace">IBM ACE</a>
+        <a href="#tomcat">Tomcat</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
