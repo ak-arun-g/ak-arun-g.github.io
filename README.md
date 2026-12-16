@@ -20,4 +20,4 @@ Public architecture documentation, technical reference, and per-module release n
 
 ## Notice
 
-Proprietary software — all rights reserved. Source code repositories and binary packages are restricted to authorized customers and evaluation partners. Independent engineering product; not affiliated with or endorsed by F5, Inc., IBM, Oracle, the Apache Software Foundation, OpenResty, or Fluent Bit.
+Proprietary software — all rights reserved. Source code repositories and binary packages are restricted to authorized customers and evaluation partners.
