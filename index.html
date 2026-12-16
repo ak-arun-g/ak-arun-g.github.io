@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>East-West API Telemetry — Architecture &amp; Product Documentation</title>
   <meta name="description" content="Architecture, release notes, and technical specifications for the East-West Out-of-Band API Telemetry suite across IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE, Apache Tomcat, and the Hardened F5 logshipper agent (F5 API Discovery Agent).">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="canonical" href="https://ak-arun-g.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="East-West API Telemetry — Architecture &amp; Product Documentation">
+  <meta property="og:description" content="Out-of-band API telemetry producers for IBM DataPower, Apache HTTPD, NGINX/OpenResty, IBM ACE and Apache Tomcat, plus the Hardened F5 logshipper agent.">
+  <meta property="og:url" content="https://ak-arun-g.github.io/">
+  <meta name="twitter:card" content="summary">
+  <script>try{var t=localStorage.getItem('ew-color-mode');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -21,7 +30,7 @@
         <span>east-west-telemetry</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
         <a href="#architecture">Topology</a>
         <a href="#repositories">Modules</a>
         <a href="#matrix">Runtime Matrix</a>
@@ -30,6 +39,7 @@
       </nav>
 
       <div class="header-actions">
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme"></button>
         <a class="btn btn-secondary btn-sm" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">
           Request Access

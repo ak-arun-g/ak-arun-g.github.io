@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ak-arun-g.github.io/sitemap.xml

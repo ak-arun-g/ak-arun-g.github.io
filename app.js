@@ -150,7 +150,8 @@ sudo systemctl status f5-api-discovery-agent`
   // Theme Toggle (shared across index.html and releases.html)
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('ew-color-mode');
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('ew-color-mode'); } catch (e) {}
   if (savedTheme === 'light' || savedTheme === 'dark') {
     root.setAttribute('data-theme', savedTheme);
   }
@@ -174,9 +175,61 @@ sudo systemctl status f5-api-discovery-agent`
     themeBtn.addEventListener('click', () => {
       const next = isLightActive() ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('ew-color-mode', next);
+      try { localStorage.setItem('ew-color-mode', next); } catch (e) {}
       syncThemeButton();
     });
+  }
+
+  // Mobile navigation
+  const menuBtn = document.getElementById('menu-toggle');
+  const primaryNav = document.getElementById('primary-nav');
+  if (menuBtn && primaryNav) {
+    const setMenu = (open) => {
+      primaryNav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    };
+    menuBtn.addEventListener('click', () => setMenu(!primaryNav.classList.contains('is-open')));
+    primaryNav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  }
+
+  // Release page: scroll-spy, filter, back-to-top, deep-link expansion
+  const toc = document.getElementById('release-toc');
+  if (toc) {
+    const modules = Array.from(document.querySelectorAll('.release-module'));
+    const links = Array.from(toc.querySelectorAll('a'));
+    const setActive = (id) => links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id));
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) setActive(en.target.id); });
+      }, { rootMargin: '-80px 0px -60% 0px' });
+      modules.forEach((m) => io.observe(m));
+    }
+
+    const filter = document.getElementById('release-filter');
+    const empty = document.getElementById('filter-empty');
+    if (filter) {
+      filter.addEventListener('input', () => {
+        const q = filter.value.trim().toLowerCase();
+        let shown = 0;
+        modules.forEach((m) => {
+          const hit = !q || m.textContent.toLowerCase().includes(q);
+          m.hidden = !hit;
+          if (hit) shown++;
+          const li = toc.querySelector('a[href="#' + m.id + '"]');
+          if (li) li.parentElement.hidden = !hit;
+        });
+        if (empty) empty.hidden = shown !== 0;
+      });
+    }
+
+    const topBtn = document.getElementById('to-top');
+    if (topBtn) {
+      window.addEventListener('scroll', () => { topBtn.hidden = window.scrollY < 600; }, { passive: true });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0 }));
+    }
   }
 
   // Copy to Clipboard

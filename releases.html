@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Release Notes — East-West API Telemetry</title>
   <meta name="description" content="Per-module release notes, version history, supported platforms, and artifact specifications for the East-West Out-of-Band API Telemetry suite.">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="canonical" href="https://ak-arun-g.github.io/releases.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Release Notes — East-West API Telemetry">
+  <meta property="og:description" content="Per-module release notes, version history, supported platforms, and artifact specifications for the East-West Out-of-Band API Telemetry suite.">
+  <meta property="og:url" content="https://ak-arun-g.github.io/releases.html">
+  <meta name="twitter:card" content="summary">
+  <script>try{var t=localStorage.getItem('ew-color-mode');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -21,7 +30,7 @@
         <span>east-west-telemetry</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
         <a href="index.html#architecture">Topology</a>
         <a href="index.html#repositories">Modules</a>
         <a href="index.html#matrix">Runtime Matrix</a>
@@ -30,6 +39,7 @@
       </nav>
 
       <div class="header-actions">
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme"></button>
         <a class="btn btn-secondary btn-sm" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">
           Request Access
@@ -42,12 +52,20 @@
     <!-- Masthead -->
     <section class="hero">
       <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Release Notes</span></nav>
         <div class="hero-meta">Release History &amp; Compatibility · Semantic Versioning · 6 Product Modules</div>
         <h1>Module Release Notes</h1>
         <p class="hero-lead">
           Version history, deliverable artifacts, platform matrices, and operational boundaries for the
           <strong>Hardened F5 logshipper agent (F5 API Discovery Agent)</strong> and all five runtime telemetry producers.
         </p>
+
+        <div class="stat-grid" aria-label="Release overview">
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Product modules</span></div>
+          <div class="stat"><span class="stat-num">5</span><span class="stat-label">Runtime producers</span></div>
+          <div class="stat"><span class="stat-num">1</span><span class="stat-label">Shipper agent (RPM)</span></div>
+          <div class="stat"><span class="stat-num">0</span><span class="stat-label">Request-path blocking I/O</span></div>
+        </div>
 
         <div class="table-wrap">
           <table class="matrix-table" aria-label="Current release summary across modules">
@@ -99,26 +117,35 @@
             </tbody>
           </table>
         </div>
-
-        <nav class="module-jump-bar" aria-label="Jump to module release notes">
-          <a class="jump-chip" href="#agent"><span>Agent Hub</span><span class="jump-ver">v1.1.0</span></a>
-          <a class="jump-chip" href="#datapower"><span>IBM DataPower</span><span class="jump-ver">v1.1.0</span></a>
-          <a class="jump-chip" href="#httpd"><span>Apache HTTPD</span><span class="jump-ver">v1.0.0</span></a>
-          <a class="jump-chip" href="#openresty"><span>NGINX / OpenResty</span><span class="jump-ver">v1.0.0</span></a>
-          <a class="jump-chip" href="#ibmace"><span>IBM ACE</span><span class="jump-ver">v1.0.0</span></a>
-          <a class="jump-chip" href="#tomcat"><span>Apache Tomcat</span><span class="jump-ver">v4.0.0</span></a>
-        </nav>
       </div>
     </section>
 
     <!-- Per-Module Release Notes -->
     <section class="section">
-      <div class="container">
+      <div class="container release-layout">
+        <aside class="release-sidebar" aria-label="Module navigation">
+          <div class="sidebar-inner">
+            <label class="sidebar-label" for="release-filter">Filter modules</label>
+            <input id="release-filter" class="filter-input" type="search" placeholder="e.g. tomcat, rpm, jdk 21" autocomplete="off">
+            <p class="sidebar-label sidebar-label-gap">On this page</p>
+            <ul class="toc" id="release-toc">
+              <li><a href="#agent"><span>Hardened F5 logshipper agent</span><span class="jump-ver">v1.1.0</span></a></li>
+              <li><a href="#datapower"><span>IBM DataPower</span><span class="jump-ver">v1.1.0</span></a></li>
+              <li><a href="#httpd"><span>Apache HTTPD</span><span class="jump-ver">v1.0.0</span></a></li>
+              <li><a href="#openresty"><span>NGINX / OpenResty</span><span class="jump-ver">v1.0.0</span></a></li>
+              <li><a href="#ibmace"><span>IBM ACE</span><span class="jump-ver">v1.0.0</span></a></li>
+              <li><a href="#tomcat"><span>Apache Tomcat</span><span class="jump-ver">v4.0.0</span></a></li>
+              <li><a href="#access"><span>Get access</span></a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="release-content">
+        <p id="filter-empty" class="filter-empty" hidden>No modules match your filter.</p>
 
         <!-- 1. Hardened F5 logshipper agent -->
         <article id="agent" class="release-module">
           <div class="release-module-head">
-            <h2>Hardened F5 logshipper agent (F5 API Discovery Agent)</h2>
+            <h2>Hardened F5 logshipper agent (F5 API Discovery Agent)<a class="anchor" href="#agent" aria-label="Link to this module">#</a></h2>
             <span class="release-module-meta">Module: f5-api-discovery-agent · Role: Central Logshipper Hub</span>
           </div>
 
@@ -126,7 +153,7 @@
             <div class="version-header">
               <div class="version-tag-group">
                 <span class="version-tag">v1.1.0-1.0</span>
-                <span class="version-date">Latest Release</span>
+                <span class="status-badge">Stable</span><span class="version-date">Latest Release</span>
               </div>
               <span class="version-artifact">Artifact: f5-api-discovery-agent-1.1.0-1.0.&lt;dist&gt;.&lt;arch&gt;.rpm</span>
             </div>
@@ -151,10 +178,13 @@
             </div>
           </div>
 
+          <details class="prev-versions">
+            <summary>Previous releases (1)</summary>
           <div class="version-block">
             <div class="version-header">
               <div class="version-tag-group">
                 <span class="version-tag version-tag-prev">v0.1.0-beta1</span>
+                <span class="status-badge status-badge-muted">Superseded</span>
                 <span class="version-date">Initial Packaging Milestone</span>
               </div>
               <span class="version-artifact">Initial RPM Spec &amp; E2E Harness</span>
@@ -163,12 +193,13 @@
               <li><span>Initial offline-installable RPM packaging, hardened <code>systemd</code> unit, 13-field CE parser/forwarding template (<code>POST /logs/third_party_application/access</code> over HTTPS/mTLS), and Docker E2E verification stack.</span></li>
             </ul>
           </div>
+          </details>
         </article>
 
         <!-- 2. IBM DataPower -->
         <article id="datapower" class="release-module">
           <div class="release-module-head">
-            <h2>IBM DataPower API Telemetry</h2>
+            <h2>IBM DataPower API Telemetry<a class="anchor" href="#datapower" aria-label="Link to this module">#</a></h2>
             <span class="release-module-meta">Module: east-west-datapower · Role: Runtime Producer</span>
           </div>
 
@@ -176,7 +207,7 @@
             <div class="version-header">
               <div class="version-tag-group">
                 <span class="version-tag">v1.1.0</span>
-                <span class="version-date">Latest Release</span>
+                <span class="status-badge">Stable</span><span class="version-date">Latest Release</span>
               </div>
               <span class="version-artifact">Artifact: 4 GatewayScript files (local:///) + DataPower config objects</span>
             </div>
@@ -204,7 +235,7 @@
         <!-- 3. Apache HTTPD -->
         <article id="httpd" class="release-module">
           <div class="release-module-head">
-            <h2>Apache HTTPD Module (<code>mod_f5_telemetry</code>)</h2>
+            <h2>Apache HTTPD Module (<code>mod_f5_telemetry</code>)<a class="anchor" href="#httpd" aria-label="Link to this module">#</a></h2>
             <span class="release-module-meta">Module: east-west-apachehttpd · Role: Runtime Producer</span>
           </div>
 
@@ -212,7 +243,7 @@
             <div class="version-header">
               <div class="version-tag-group">
                 <span class="version-tag">v1.0.0</span>
-                <span class="version-date">Latest Release</span>
+                <span class="status-badge">Stable</span><span class="version-date">Latest Release</span>
               </div>
               <span class="version-artifact">Artifact: mod_f5_telemetry.so + RHEL 9 RPM spec</span>
             </div>
@@ -240,7 +271,7 @@
         <!-- 4. NGINX / OpenResty -->
         <article id="openresty" class="release-module">
           <div class="release-module-head">
-            <h2>NGINX / OpenResty API Discovery</h2>
+            <h2>NGINX / OpenResty API Discovery<a class="anchor" href="#openresty" aria-label="Link to this module">#</a></h2>
             <span class="release-module-meta">Module: east-west-nginx-openresty · Role: Runtime Producer</span>
           </div>
 
@@ -248,7 +279,7 @@
             <div class="version-header">
               <div class="version-tag-group">
                 <span class="version-tag">v1.0.0</span>
-                <span class="version-date">Latest Release</span>
+                <span class="status-badge">Stable</span><span class="version-date">Latest Release</span>
               </div>
               <span class="version-artifact">Artifact: ngx_http_api_discovery_module.so</span>
             </div>
@@ -275,7 +306,7 @@
         <!-- 5. IBM ACE -->
         <article id="ibmace" class="release-module">
           <div class="release-module-head">
-            <h2>IBM App Connect Enterprise Telemetry (<code>ace-f5-oob-telemetry</code>)</h2>
+            <h2>IBM App Connect Enterprise Telemetry (<code>ace-f5-oob-telemetry</code>)<a class="anchor" href="#ibmace" aria-label="Link to this module">#</a></h2>
             <span class="release-module-meta">Module: east-west-ibmace · Role: Runtime Producer</span>
           </div>
 
@@ -283,7 +314,7 @@
             <div class="version-header">
               <div class="version-tag-group">
                 <span class="version-tag">v1.0.0</span>
-                <span class="version-date">Latest Release</span>
+                <span class="status-badge">Stable</span><span class="version-date">Latest Release</span>
               </div>
               <span class="version-artifact">Artifact: ACE Java plugin JAR + CallerCapture &amp; BackendCapture subflows</span>
             </div>
@@ -311,7 +342,7 @@
         <!-- 6. Apache Tomcat -->
         <article id="tomcat" class="release-module">
           <div class="release-module-head">
-            <h2>Apache Tomcat Drop-In Telemetry Filter</h2>
+            <h2>Apache Tomcat Drop-In Telemetry Filter<a class="anchor" href="#tomcat" aria-label="Link to this module">#</a></h2>
             <span class="release-module-meta">Module: east-west-apachetomcat · Role: Runtime Producer</span>
           </div>
 
@@ -319,7 +350,7 @@
             <div class="version-header">
               <div class="version-tag-group">
                 <span class="version-tag">v4.0.0</span>
-                <span class="version-date">Latest Release (Unified Jakarta Build)</span>
+                <span class="status-badge">Stable</span><span class="version-date">Latest Release (Unified Jakarta Build)</span>
               </div>
               <span class="version-artifact">Artifact: telemetry-filter.jar + optional telemetry-agent.jar</span>
             </div>
@@ -343,6 +374,14 @@
           </div>
         </article>
 
+        <aside id="access" class="access-cta">
+          <div>
+            <h2>Need a package or repository?</h2>
+            <p>Source repositories and build artifacts are provided to authorized customers and evaluation partners. Open an access request and include the module, target runtime version, and platform.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml" target="_blank" rel="noopener noreferrer">Request Access</a>
+        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -366,6 +405,7 @@
     </div>
   </footer>
 
+  <button id="to-top" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
   <script src="app.js"></script>
 </body>
 </html>
