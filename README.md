@@ -4,7 +4,7 @@ Public architecture documentation, technical reference, and per-module release n
 
 - **Architecture & Topology**: [https://ak-arun-g.github.io](https://ak-arun-g.github.io)
 - **Module Release Notes**: [https://ak-arun-g.github.io/releases.html](https://ak-arun-g.github.io/releases.html)
-- **Request Repository / Evaluation Access**: [Open an Access Request](https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml)
+- **Request Repository / Evaluation Access**: [Open an Access Request](https://ak-arun-g.github.io/request-access.html)
 
 ## Product Modules (Controlled Access)
 

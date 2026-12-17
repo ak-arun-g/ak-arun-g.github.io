@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Access — East-West API Telemetry</title>
+  <meta name="description" content="How to request access to East-West API Telemetry repositories and packages: contact your accounts team; access is provided once approved.">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="canonical" href="https://ak-arun-g.github.io/request-access.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=null;try{t=localStorage.getItem('ew-color-mode')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span>ak-arun-g</span>
+        <span class="brand-slash">/</span>
+        <span>east-west-telemetry</span>
+      </a>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a href="index.html#architecture">Topology</a>
+        <a href="index.html#repositories">Modules</a>
+        <a href="index.html#matrix">Runtime Matrix</a>
+        <a href="index.html#contract">Schema &amp; Invariants</a>
+        <a href="releases.html">Release Notes</a>
+      </nav>
+      <div class="header-actions">
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Request Access</span></nav>
+        <h1>Request repository or package access</h1>
+        <p class="hero-lead">Contact your accounts team to request access. Access is provided once your request is approved, and is limited to F5 organization email addresses.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container form-layout">
+        <div>
+          <ol class="path-list">
+            <li><strong>Contact your accounts team</strong><span>Tell them you'd like access to the East-West API Telemetry repositories or packages, and share the details listed below.</span></li>
+            <li><strong>Approval</strong><span>Your request is reviewed, and your environment is checked against the supported platform matrix in the <a href="releases.html">release notes</a>.</span></li>
+            <li><strong>Access is provided</strong><span>Once approved, repository or package access is granted to you manually.</span></li>
+          </ol>
+        </div>
+        <aside class="form-aside">
+          <h2>Have this ready</h2>
+          <ul class="release-list">
+            <li><span><strong>Modules:</strong> which of the six you need (agent, DataPower, HTTPD, OpenResty, IBM ACE, Tomcat).</span></li>
+            <li><span><strong>Environment:</strong> target OS, CPU architecture (<code>x86_64</code> / <code>aarch64</code>) and runtime versions.</span></li>
+            <li><span><strong>F5 email address:</strong> access is granted only to F5 organization email addresses.</span></li>
+            <li><span><strong>GitHub username:</strong> needed to grant repository access.</span></li>
+          </ul>
+          <p class="aside-note">Please don't share credentials, tokens, or customer data in your request.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="disclaimer"><strong>Proprietary Software — All Rights Reserved.</strong> Independent engineering product; not affiliated with or endorsed by F5, Inc., IBM, the Apache Software Foundation, OpenResty, or Fluent Bit.</p>
+      <div class="footer-links"><a href="index.html">Overview</a><a href="releases.html">Release Notes</a></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

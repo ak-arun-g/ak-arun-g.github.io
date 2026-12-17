@@ -10,7 +10,7 @@
       transport: 'Local JSONL / Atomic NFS *.seg.json / Async HTTP -> HTTPS mTLS -> F5 XC CE',
       releaseUrl: 'releases.html',
       releaseLabel: 'All Module Release Notes',
-      repoUrl: 'https://github.com/ak-arun-g/ak-arun-g.github.io/issues/new?template=request-access.yml',
+      repoUrl: 'request-access.html',
       repoLabel: 'Request Repository Access',
       lanes: ['file', 'async'],
       codeTitle: 'Production deployment workflow (RPM shipper + runtime connector)',
